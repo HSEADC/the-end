@@ -18,3 +18,8 @@
   src: url('../fonts/GolosText-Regular.woff');
   font-weight: 400;
 }
+@font-face {
+  font-family: Zhirok;
+  src: url(../fonts/zhirok.ttf) format("truetype");
+  font-display: block;
+}
