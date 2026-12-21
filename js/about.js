@@ -20,11 +20,7 @@ if (checkElements()) {
 }
 
 function checkElements() {
-  const missing = [];
-  if (!dish) missing.push('dish');
-  if (!colonies.length) missing.push('colonies');
-  if (missing.length) console.warn('About: missing', missing.join(', '));
-  return missing.length === 0;
+  return dish && colonies.length;
 }
 
 function placeColonies() {

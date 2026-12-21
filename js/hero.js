@@ -1,5 +1,6 @@
-const LIME = '#D6F24A';
-const SAGE = '#B9C9C0';
+const palette = getComputedStyle(document.documentElement);
+const LIME = palette.getPropertyValue('--lime').trim();
+const SAGE = palette.getPropertyValue('--sage').trim();
 const WORDS = ['ЧТО', 'ВЫРАСТЕТ', 'ПОСЛЕ', 'НАС'];
 
 const SPEED = 230;
@@ -25,10 +26,7 @@ if (checkElements()) {
 }
 
 function checkElements() {
-  const required = { hero, canvas, header, heroText };
-  const missing = Object.keys(required).filter((name) => !required[name]);
-  if (missing.length) console.warn('Hero: missing', missing.join(', '));
-  return missing.length === 0;
+  return hero && canvas && header && heroText;
 }
 
 function startHero() {
@@ -175,6 +173,7 @@ function makeCircles(w, h) {
 function makeSpores(circles, isLetter, w, h, end) {
   const rand = seededRandom(11);
   const spores = [];
+  const spore = (x, y, born, size, color) => ({ x, y, born, size, angle: rand() * 3, color, dx: 0, dy: 0, vx: 0, vy: 0 });
 
   const reachedAt = (x, y) => {
     let first = Infinity;
@@ -191,7 +190,7 @@ function makeSpores(circles, isLetter, w, h, end) {
       const sy = y + rand() * 3;
       const born = reachedAt(sx, sy);
       if (!isLetter(sx, sy) || born === Infinity) continue;
-      spores.push({ x: sx, y: sy, born, size: 1.7 + rand() * 1.4, angle: rand() * 3, color: LIME, dx: 0, dy: 0, vx: 0, vy: 0 });
+      spores.push(spore(sx, sy, born, 1.7 + rand() * 1.4, LIME));
     }
   }
 
@@ -202,7 +201,7 @@ function makeSpores(circles, isLetter, w, h, end) {
       const born = reachedAt(sx, sy);
       if (isLetter(sx, sy) || born === Infinity) continue;
       if (rand() > 0.1 + 0.5 * (1 - born / end)) continue;
-      spores.push({ x: sx, y: sy, born, size: 1.5 + rand() * 1.4, angle: rand() * 3, color: SAGE, dx: 0, dy: 0, vx: 0, vy: 0 });
+      spores.push(spore(sx, sy, born, 1.5 + rand() * 1.4, SAGE));
     }
   }
 

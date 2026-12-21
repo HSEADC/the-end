@@ -1,9 +1,9 @@
 .article-head {
-  padding: 4vw 3vw 0;
+  padding: var(--block) var(--edge) 0;
 }
 
 .article-head h1 {
-  font-size: 5.5vw;
+  font-size: var(--title-2);
 }
 
 .dek {
@@ -48,7 +48,11 @@ figcaption {
 
 figcaption span {
   display: block;
-  opacity: 0.7;
+  color: var(--muted);
+}
+
+.finding figcaption span {
+  color: var(--sage);
 }
 
 sup a {
@@ -62,16 +66,14 @@ sup a:hover {
 }
 
 .lead {
-  padding: 4vw 3vw 6vw;
+  padding: var(--block) var(--edge) var(--section);
 }
-
-/* ---------- bands ---------- */
 
 .band {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 3vw;
-  padding: 0 3vw 6vw;
+  padding: 0 var(--edge) var(--section);
 }
 
 .band-side {
@@ -81,7 +83,32 @@ sup a:hover {
 }
 
 .band h2 {
-  font-size: 1.9vw;
+  font-size: var(--title-4);
+}
+
+/* game name sits above the quote in the heading, in the text face */
+.game {
+  display: block;
+  margin-bottom: var(--gap-s);
+  font: 500 var(--text-s) / 1.5 var(--mono);
+  text-transform: none;
+}
+
+/* covers come in 2:3 and 3:4, one frame keeps the column even */
+.cover {
+  width: 24vw;
+}
+
+.cover img,
+.cover .placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.band-end .band-text {
+  grid-column: 2;
 }
 
 .band-text {
@@ -104,8 +131,8 @@ sup a:hover {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 3vw;
-  margin-bottom: 6vw;
-  padding: 6vw 3vw;
+  margin-bottom: var(--section);
+  padding: var(--section) var(--edge);
   background: var(--ink);
   color: var(--paper);
 }
@@ -113,22 +140,20 @@ sup a:hover {
 .finding p {
   max-width: 80vw;
   color: var(--lime);
-  font: 4vw / var(--leading) var(--display);
+  font: var(--title-2) / var(--leading) var(--display);
   text-align: center;
   text-transform: uppercase;
 }
 
-/* ---------- sources ---------- */
-
 .sources {
-  margin: 0 3vw 8vw;
+  margin: 0 var(--edge) var(--section);
   padding: 2.5vw;
   border: var(--stroke) solid var(--ink);
 }
 
 .sources h2 {
   margin-bottom: 2.5vw;
-  font-size: 3vw;
+  font-size: var(--title-3);
 }
 
 .sources-grid {
@@ -140,7 +165,7 @@ sup a:hover {
 
 .sources h3 {
   margin-bottom: var(--gap-m);
-  font-size: 1.4vw;
+  font-size: var(--title-5);
 }
 
 .sources ol,
@@ -157,20 +182,7 @@ sup a:hover {
   overflow-wrap: anywhere;
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 900px) {
-  .article-head,
-  .lead,
-  .band,
-  .finding {
-    padding-right: var(--gap-l);
-    padding-left: var(--gap-l);
-  }
-
-  .article-head h1 {
-    font-size: 5.5vw;
-  }
 
   .dek {
     max-width: none;
@@ -181,34 +193,28 @@ sup a:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .band h2 {
-    font-size: 5vw;
-  }
-
   .band-side figure {
     max-width: 60vw;
   }
 
+  .band-end .band-text {
+    grid-column: auto;
+  }
+
+  .cover {
+    width: 50vw;
+  }
+
   .finding p {
     max-width: none;
-    font-size: 5vw;
   }
 
   .sources {
-    margin: 0 var(--gap-l) 12vw;
     padding: var(--gap-l);
   }
 
   .sources-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .sources h2 {
-    font-size: 5vw;
-  }
-
-  .sources h3 {
-    font-size: 3vw;
   }
 
   .sources ol,
@@ -218,17 +224,6 @@ sup a:hover {
 }
 
 @media (max-width: 600px) {
-  .article-head,
-  .lead,
-  .band,
-  .finding {
-    padding-right: var(--gap-m);
-    padding-left: var(--gap-m);
-  }
-
-  .article-head h1 {
-    font-size: 5.5vw;
-  }
 
   .dek {
     font-size: var(--text-m);
@@ -238,27 +233,12 @@ sup a:hover {
     grid-template-columns: 1fr;
   }
 
-  .band h2 {
-    font-size: 5.5vw;
-  }
-
   .band-side figure {
     max-width: none;
   }
 
-  .finding p {
-    font-size: 5.2vw;
+  .cover {
+    width: 70vw;
   }
 
-  .sources {
-    margin: 0 var(--gap-m) 16vw;
-  }
-
-  .sources h2 {
-    font-size: 5vw;
-  }
-
-  .sources h3 {
-    font-size: 3.6vw;
-  }
 }

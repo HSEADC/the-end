@@ -1,18 +1,18 @@
 .intro {
-  padding: 5vw 3vw 6.5vw;
+  padding: var(--block) var(--edge) var(--section);
 }
 
 .intro h1 {
   max-width: 85vw;
-  font-size: 5.5vw;
+  font-size: var(--title-2);
 }
 
 .story {
   display: grid;
   grid-template-columns: 5fr 7fr;
   align-items: start;
-  gap: 5vw;
-  padding: 0 3vw 10vw;
+  gap: var(--block);
+  padding: 0 var(--edge) var(--section);
 }
 
 .story p {
@@ -26,23 +26,19 @@
   width: 78%;
 }
 
-/* ---------- what grows here ---------- */
-
-/* labels are wider than the colonies, at the rim they would widen the page */
 .grows {
-  padding: 0 3vw 10vw;
+  padding: 0 var(--edge) var(--section);
   overflow-x: clip;
-  text-align: center;
 }
 
 .grows h2 {
   margin-bottom: 1.5vw;
-  font-size: 4.4vw;
+  font-size: var(--title-3);
 }
 
 .grows p {
   max-width: 36vw;
-  margin: 0 auto 4vw;
+  margin: 0 0 var(--block);
   font-size: var(--text-s);
 }
 
@@ -103,25 +99,23 @@
   paint-order: stroke fill;
 }
 
-/* ---------- alive, then a trace ---------- */
-
-.alive {
-  padding: 8vw 3vw;
+alive {
+  padding: var(--section) var(--edge);
   background: var(--ink);
   color: var(--paper);
 }
 
 .alive h2 {
-  margin-bottom: 4.5vw;
+  margin-bottom: var(--block);
   color: var(--lime);
-  font-size: 4.4vw;
+  font-size: var(--title-3);
 }
 
 .alive-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: end;
-  gap: 4.5vw;
+  gap: var(--block);
 }
 
 .alive figure {
@@ -132,7 +126,6 @@
   width: 80%;
 }
 
-/* trace png is ink, needs to be light on ink */
 .alive .trace {
   filter: invert(1);
 }
@@ -143,7 +136,7 @@
   font-size: var(--text-s);
 }
 
-/* ---------- authors ---------- */
+/* авторы */
 
 .authors {
   padding: 8vw 3vw 10vw;
@@ -182,20 +175,10 @@
   font-size: var(--text-s);
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 900px) {
-  .intro,
-  .story,
-  .alive,
-  .authors {
-    padding-right: var(--gap-l);
-    padding-left: var(--gap-l);
-  }
 
   .intro h1 {
     max-width: none;
-    font-size: 6vw;
   }
 
   .story {
@@ -204,12 +187,6 @@
 
   .story .crop {
     justify-self: start;
-  }
-
-  .grows h2,
-  .alive h2,
-  .authors h2 {
-    font-size: 5.5vw;
   }
 
   .grows p {
@@ -226,7 +203,7 @@
   }
 
   .colony span {
-    font-size: 2vw;
+    font-size: 1.6vw;
     -webkit-text-stroke: 0.8vw var(--paper);
   }
 
@@ -244,33 +221,12 @@
     width: 100%;
   }
 
-  .author h3 {
-    font-size: 3.5vw;
-  }
-
   .author p {
     max-width: none;
   }
 }
 
 @media (max-width: 600px) {
-  .intro,
-  .story,
-  .alive,
-  .authors {
-    padding-right: var(--gap-m);
-    padding-left: var(--gap-m);
-  }
-
-  .intro h1 {
-    font-size: 6vw;
-  }
-
-  .grows h2,
-  .alive h2,
-  .authors h2 {
-    font-size: 5vw;
-  }
 
   .story .crop {
     width: 100%;
@@ -283,10 +239,6 @@
     gap: 12vw;
   }
 
-  .author h3 {
-    font-size: 6vw;
-  }
-
   .dish {
     width: 88vw;
   }
@@ -296,7 +248,7 @@
   }
 
   .colony span {
-    font-size: 3vw;
+    font-size: 2.4vw;
     -webkit-text-stroke: 1vw var(--paper);
   }
 }

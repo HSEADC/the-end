@@ -23,14 +23,7 @@ if (checkElements()) {
 }
 
 function checkElements() {
-  const required = {
-    questionBox, resultBox, quizTitle, quizIntro, questionText, answersBox, colony,
-    resultName, resultText, resultWeak, resultMatch, resultShare, resultImg, restartButton, leave,
-  };
-  const missing = Object.keys(required).filter((name) => !required[name]);
-  if (typeof QUIZ === 'undefined') missing.push('QUIZ (is quiz-data.js loaded?)');
-  if (missing.length) console.warn('Test: missing', missing.join(', '));
-  return missing.length === 0;
+  return typeof QUIZ !== 'undefined' && questionBox && resultBox;
 }
 
 function startQuiz() {
@@ -83,7 +76,7 @@ function growColony() {
 }
 
 function showResult() {
-  // tie -> first result in quiz-data.js
+  // on a tie the first result in quiz-data.js wins
   const winner = Object.keys(scores).reduce((best, key) => (scores[key] > scores[best] ? key : best));
   const result = QUIZ.results[winner];
 
@@ -93,13 +86,11 @@ function showResult() {
   resultMatch.textContent = result.match;
   resultShare.textContent = result.share;
   resultImg.alt = `Карточка результата: ты ${result.name}`;
-  resultImg.hidden = !result.image;
-  if (result.image) resultImg.src = result.image;
+  resultImg.src = result.image;
 
   questionBox.hidden = true;
   resultBox.hidden = false;
   document.body.classList.remove('light');
   leave.textContent = 'Все тесты';
   scrollTo(0, 0);
-  // window.scrollTo({ top: 0, behavior: 'smooth' });
 }

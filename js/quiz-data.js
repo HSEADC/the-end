@@ -1,4 +1,3 @@
-// questions are set in Zhirok, which has no full stop: test.js puts each sentence on its own line instead
 const QUIZ = {
   title: '...кто ты после конца света?',
   intro: 'Конец света. На Земле ещё кое-что растёт. Всего четыре вида. К какому относишься ты?',

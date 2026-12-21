@@ -9,7 +9,10 @@
   --paper: #f2fdfa;
   --lime: #d6f24a;
   --sage: #b9c9c0;
+  --mint: #b1e7b2;
+  --blue: #95c6ff;
   --grey: #d3d8d6;
+  --muted: #4a524e;
 
   --display: Zhirok, "Arial Black", sans-serif;
   --mono: "Geist Mono", ui-monospace, monospace;
@@ -30,6 +33,18 @@
   --gap-m: 16px;
   --gap-l: 24px;
   --gap-xl: 40px;
+
+  /* heading sizes: page title, big title, section, list item, small */
+  --title-1: 6vw;
+  --title-2: 4vw;
+  --title-3: 3vw;
+  --title-4: 1.8vw;
+  --title-5: 1.4vw;
+
+  /* space: page edge, between sections, between blocks inside one */
+  --edge: 3vw;
+  --section: 8vw;
+  --block: 4vw;
 }
 
 * {
@@ -85,8 +100,6 @@ img {
   white-space: nowrap;
 }
 
-/* ---------- wordmark, buttons, photos ---------- */
-
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -122,7 +135,7 @@ img {
   display: grid;
   place-items: center;
   background: var(--grey);
-  color: #4a524e;
+  color: var(--muted);
   font-size: var(--text-s);
 }
 
@@ -132,14 +145,12 @@ img {
   mask: url(../assets/colony-live.png) center / contain no-repeat;
 }
 
-/* ---------- header ---------- */
-
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--gap-l);
-  padding: 1.5vw 3vw;
+  padding: 1.5vw var(--edge);
 }
 
 .header-hero {
@@ -181,13 +192,16 @@ img {
   color: var(--lime);
 }
 
-.header nav a[aria-current] {
+.header nav a[aria-current],
+.light .header nav a:not(.pill):hover {
   text-decoration: underline;
   text-decoration-thickness: var(--line);
   text-underline-offset: 0.4vw;
 }
 
-/* ---------- light pages ---------- */
+.light .header nav a:not(.pill):hover {
+  color: inherit;
+}
 
 .light {
   background: var(--paper);
@@ -204,17 +218,8 @@ img {
   color: var(--lime);
 }
 
-.light .header nav a:not(.pill):hover {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: var(--line);
-  text-underline-offset: 0.4vw;
-}
-
-/* ---------- footer ---------- */
-
 .footer {
-  padding: 4.5vw 3vw 0;
+  padding: 4.5vw var(--edge) 0;
   overflow: hidden;
   background: var(--lime);
   color: var(--ink);
@@ -260,11 +265,19 @@ img {
   background: var(--ink);
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 900px) {
+  :root {
+    --edge: 24px;
+    --section: 12vw;
+    --title-1: 8vw;
+    --title-2: 5.5vw;
+    --title-3: 4.4vw;
+    --title-4: 3.2vw;
+    --title-5: 2.6vw;
+  }
+
   .header {
-    padding: var(--gap-m) var(--gap-l);
+    padding: var(--gap-m) var(--edge);
   }
 
   .logo img {
@@ -286,7 +299,7 @@ img {
   }
 
   .footer {
-    padding: var(--gap-xl) var(--gap-l) 0;
+    padding: var(--gap-xl) var(--edge) 0;
   }
 
   .footer-top {
@@ -303,6 +316,16 @@ img {
 }
 
 @media (max-width: 600px) {
+  :root {
+    --edge: 16px;
+    --section: 16vw;
+    --title-1: 9vw;
+    --title-2: 5.6vw;
+    --title-3: 5.2vw;
+    --title-4: 4.6vw;
+    --title-5: 3.8vw;
+  }
+
   /* TODO: phone menu, not designed yet */
   .header {
     flex-direction: column;
@@ -334,9 +357,6 @@ img {
     padding: 2.5vw 5vw;
   }
 
-  .footer {
-    padding: var(--gap-xl) var(--gap-m) 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

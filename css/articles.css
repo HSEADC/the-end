@@ -1,10 +1,10 @@
 .intro {
-  padding: 4.5vw 3vw 0;
+  padding: var(--block) var(--edge) 0;
 }
 
 .intro h1 {
   margin-bottom: 2vw;
-  font-size: 8.6vw;
+  font-size: var(--title-1);
 }
 
 .intro-row {
@@ -42,17 +42,28 @@
   font-weight: 500;
 }
 
-/* ---------- feature ---------- */
-
+/* the one dark band on this page, so the newest piece reads first */
 .feature {
-  padding: 5vw 3vw 7.5vw;
+  margin-top: var(--block);
+  padding: var(--section) var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.feature .pill {
+  color: var(--lime);
+}
+
+.feature a:hover .pill {
+  background: var(--lime);
+  color: var(--ink);
 }
 
 .feature a {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: end;
-  gap: 4vw;
+  gap: var(--block);
   text-decoration: none;
 }
 
@@ -72,7 +83,7 @@
 
 .feature h2 {
   margin-bottom: 1.5vw;
-  font-size: 2.4vw;
+  font-size: var(--title-3);
 }
 
 .feature-text p:not(.topic) {
@@ -80,11 +91,10 @@
   font-size: var(--text-m);
 }
 
-/* ---------- list ---------- */
-
 .rows {
   position: relative;
-  padding-bottom: 10vw;
+  padding-top: var(--block);
+  padding-bottom: var(--section);
   border-bottom: var(--line) solid var(--ink);
 }
 
@@ -93,7 +103,7 @@
   grid-template-columns: 1fr 24vw;
   align-items: center;
   gap: 3vw;
-  padding: 2vw 3vw;
+  padding: 2vw var(--edge);
   border-top: var(--line) solid var(--ink);
   text-decoration: none;
 }
@@ -109,7 +119,7 @@
 }
 
 .row h3 {
-  font-size: 3.2vw;
+  font-size: var(--title-4);
 }
 
 .row p {
@@ -123,14 +133,7 @@
   pointer-events: none;
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 900px) {
-  .intro,
-  .feature {
-    padding-right: var(--gap-l);
-    padding-left: var(--gap-l);
-  }
 
   .intro-row p {
     max-width: none;
@@ -140,18 +143,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .feature h2 {
-    font-size: 5.5vw;
-  }
-
   .row {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--gap-s);
-    padding: 4vw var(--gap-l);
-  }
-
-  .row h3 {
-    font-size: 5vw;
+    padding: 4vw var(--edge);
   }
 
   .filters .pill {
@@ -160,22 +155,9 @@
 }
 
 @media (max-width: 600px) {
-  .intro,
-  .feature {
-    padding-right: var(--gap-m);
-    padding-left: var(--gap-m);
-  }
-
-  .feature h2 {
-    font-size: 5.5vw;
-  }
 
   .row {
-    padding: 5vw var(--gap-m);
-  }
-
-  .row h3 {
-    font-size: 5.5vw;
+    padding: 5vw var(--edge);
   }
 
   .filters .pill {

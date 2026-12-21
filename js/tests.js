@@ -1,16 +1,17 @@
-const INK = '#121410';
-const SAGE = '#B9C9C0';
-const MINT = '#B1E7B2';
-const BLUE = '#95C6FF';
+const palette = getComputedStyle(document.documentElement);
+const INK = palette.getPropertyValue('--ink').trim();
+const SAGE = palette.getPropertyValue('--sage').trim();
+const MINT = palette.getPropertyValue('--mint').trim();
+const BLUE = palette.getPropertyValue('--blue').trim();
 
 // where each colony lives, as a share of the stage; phones get a narrow zigzag instead
 const TESTS = [
-  { title: 'Бункер или миф?', lines: ['БУНКЕР', 'ИЛИ МИФ?'], color: MINT, x: 0.17, y: 0.33, phone: [0.27, 0.08] },
-  { title: 'Кто ты после конца света?', lines: ['КТО ТЫ ПОСЛЕ', 'КОНЦА СВЕТА?'], color: BLUE, x: 0.39, y: 0.24, phone: [0.72, 0.18] },
-  { title: 'Как падают империи?', lines: ['КАК ПАДАЮТ', 'ИМПЕРИИ?'], color: MINT, x: 0.57, y: 0.3, phone: [0.28, 0.33] },
-  { title: 'Что ты спасёшь?', lines: ['ЧТО ТЫ', 'СПАСЁШЬ?'], color: BLUE, x: 0.87, y: 0.28, phone: [0.72, 0.43] },
-  { title: 'Где ты спрячешься?', lines: ['ГДЕ ТЫ', 'СПРЯЧЕШЬСЯ?'], color: BLUE, x: 0.3, y: 0.62, phone: [0.28, 0.58] },
-  { title: 'Кто ест пластик?', lines: ['КТО ЕСТ', 'ПЛАСТИК?'], color: MINT, x: 0.77, y: 0.62, phone: [0.72, 0.68] },
+  { title: 'Бункер или миф?', lines: ['БУНКЕР', 'ИЛИ МИФ?'], color: MINT, x: 0.15, y: 0.22, phone: [0.27, 0.08] },
+  { title: 'Кто ты после конца света?', lines: ['КТО ТЫ ПОСЛЕ', 'КОНЦА СВЕТА?'], color: BLUE, x: 0.48, y: 0.17, phone: [0.72, 0.18] },
+  { title: 'Как падают империи?', lines: ['КАК ПАДАЮТ', 'ИМПЕРИИ?'], color: MINT, x: 0.82, y: 0.22, phone: [0.28, 0.33] },
+  { title: 'Что ты спасёшь?', lines: ['ЧТО ТЫ', 'СПАСЁШЬ?'], color: BLUE, x: 0.8, y: 0.58, phone: [0.72, 0.43] },
+  { title: 'Где ты спрячешься?', lines: ['ГДЕ ТЫ', 'СПРЯЧЕШЬСЯ?'], color: BLUE, x: 0.2, y: 0.58, phone: [0.28, 0.58] },
+  { title: 'Кто ест пластик?', lines: ['КТО ЕСТ', 'ПЛАСТИК?'], color: MINT, x: 0.5, y: 0.62, phone: [0.72, 0.68] },
 ];
 
 // which colonies are joined by a strand
@@ -45,10 +46,7 @@ if (checkElements()) {
 }
 
 function checkElements() {
-  const required = { stage, canvas, start };
-  const missing = Object.keys(required).filter((name) => !required[name]);
-  if (missing.length) console.warn('Tests: missing', missing.join(', '));
-  return missing.length === 0;
+  return stage && canvas && start;
 }
 
 function setup() {

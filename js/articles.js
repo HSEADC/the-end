@@ -9,13 +9,7 @@ if (checkElements()) {
 }
 
 function checkElements() {
-  const missing = [];
-  if (!filters.length) missing.push('filters');
-  if (!rows.length) missing.push('rows');
-  if (!list) missing.push('list');
-  if (!preview) missing.push('preview');
-  if (missing.length) console.warn('Articles: missing', missing.join(', '));
-  return missing.length === 0;
+  return filters.length && rows.length && list && preview;
 }
 
 function filterRows() {

@@ -1,5 +1,3 @@
-/* ---------- hero ---------- */
-
 .hero {
   position: relative;
   height: 56vw;
@@ -17,8 +15,9 @@
 /* spores under the text still react to the mouse */
 .hero-text {
   position: absolute;
+  right: var(--edge);
   bottom: 3vw;
-  left: 3vw;
+  left: var(--edge);
   display: flex;
   align-items: flex-end;
   gap: 3vw;
@@ -29,27 +28,31 @@
   max-width: 30vw;
 }
 
+/* the header already has the lime button on this screen */
 .hero-text .pill {
+  color: var(--paper);
   pointer-events: auto;
 }
 
-/* ---------- latest ---------- */
+.hero-text .pill:hover {
+  color: var(--ink);
+}
 
 .latest {
-  padding: 8vw 3vw 10vw;
+  padding: var(--section) var(--edge);
   background: var(--paper);
   color: var(--ink);
 }
 
 .latest h2 {
-  margin-bottom: 5vw;
-  font-size: 10.5vw;
+  margin-bottom: var(--block);
+  font-size: var(--title-1);
 }
 
 .posts {
   display: flex;
   flex-direction: column;
-  gap: 2vw;
+  gap: var(--block);
 }
 
 .post {
@@ -75,7 +78,7 @@
 
 .post h3 {
   max-width: 40vw;
-  font-size: 2.2vw;
+  font-size: var(--title-4);
 }
 
 .post p {
@@ -89,20 +92,18 @@
   text-underline-offset: 0.6vw;
 }
 
-/* ---------- tests ---------- */
-
 .tests-promo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 4vw;
-  padding: 10vw 3vw;
+  gap: var(--block);
+  padding: var(--section) var(--edge);
 }
 
 .tests-promo h2 {
   margin-bottom: 2.5vw;
   color: var(--lime);
-  font-size: 3.8vw;
+  font-size: var(--title-2);
 }
 
 .tests-promo p {
@@ -155,8 +156,6 @@
   75% { transform: scale(1.02, 0.98); }
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 1200px) {
   .hero-text p {
     max-width: 40vw;
@@ -169,18 +168,11 @@
   }
 
   .hero-text {
-    right: var(--gap-l);
     bottom: 5vw;
-    left: var(--gap-l);
   }
 
   .hero-text p {
     max-width: 55vw;
-  }
-
-  .latest,
-  .tests-promo {
-    padding: 12vw var(--gap-l);
   }
 
   .tests-promo {
@@ -199,25 +191,17 @@
     grid-template-columns: 40vw minmax(0, 1fr);
   }
 
-  .post h3 {
-    font-size: 2.8vw;
-  }
-
   .post h3,
   .post p {
     max-width: none;
   }
 
-  .tests-promo h2 {
-    font-size: 7vw;
-  }
-
   .blobs {
-    height: 80vw;
+    height: 100vw;
   }
 
   .blob-mint {
-    top: 36vw;
+    top: 50vw;
   }
 
   .blob span {
@@ -227,28 +211,17 @@
 
 @media (max-width: 600px) {
   .hero {
-    height: 150vw;
+    height: 115vw;
   }
 
   .hero-text {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--gap-m);
-    right: var(--gap-m);
-    left: var(--gap-m);
   }
 
   .hero-text p {
     max-width: none;
-  }
-
-  .latest,
-  .tests-promo {
-    padding: 16vw var(--gap-m);
-  }
-
-  .latest h2 {
-    font-size: 11vw;
   }
 
   .posts {
@@ -258,14 +231,6 @@
   .post {
     grid-template-columns: 1fr;
     gap: var(--gap-m);
-  }
-
-  .post h3 {
-    font-size: 5vw;
-  }
-
-  .tests-promo h2 {
-    font-size: 7vw;
   }
 
   .blobs {

@@ -7,19 +7,17 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 3vw;
-  padding: 4vw 3vw 0;
+  padding: var(--block) var(--edge) 2vw;
 }
 
 .intro h1 {
-  font-size: 8.5vw;
+  font-size: var(--title-1);
 }
 
 .intro p {
   max-width: 22vw;
   margin-bottom: 1vw;
 }
-
-/* ---------- colonies ---------- */
 
 .stage {
   position: relative;
@@ -43,7 +41,7 @@
 .stage-bottom {
   position: absolute;
   bottom: 2.5vw;
-  left: 3vw;
+  left: var(--edge);
   display: flex;
   align-items: center;
   gap: 1.5vw;
@@ -54,20 +52,18 @@
   background: var(--paper);
 }
 
-/* ---------- lists ---------- */
-
 .test-lists {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 4.5vw;
-  padding: 8vw 3vw 10vw;
+  gap: var(--block);
+  padding: var(--section) var(--edge);
   background: var(--ink);
   color: var(--paper);
 }
 
 .test-lists h2 {
   margin-bottom: 2.5vw;
-  font-size: 3.6vw;
+  font-size: var(--title-3);
 }
 
 .mint {
@@ -89,7 +85,7 @@
 
 .test-row h3 {
   margin-bottom: 0.7vw;
-  font-size: 2vw;
+  font-size: var(--title-4);
   transition: color 0.2s;
 }
 
@@ -116,17 +112,10 @@
   background: var(--blue);
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 900px) {
   .intro {
     flex-direction: column;
     align-items: flex-start;
-    padding: 6vw var(--gap-l) 0;
-  }
-
-  .intro h1 {
-    font-size: 11vw;
   }
 
   .intro p {
@@ -138,8 +127,7 @@
   }
 
   .stage-bottom {
-    right: var(--gap-l);
-    left: var(--gap-l);
+    right: var(--edge);
     flex-wrap: wrap;
     gap: var(--gap-m);
   }
@@ -147,21 +135,12 @@
   .test-lists {
     grid-template-columns: minmax(0, 1fr);
     gap: 12vw;
-    padding: 12vw var(--gap-l);
-  }
-
-  .test-lists h2 {
-    font-size: 7vw;
   }
 
   .test-row {
     grid-template-columns: 4vw minmax(0, 1fr);
     gap: 3vw;
     padding: 4vw 0;
-  }
-
-  .test-row h3 {
-    font-size: 4.5vw;
   }
 
   .dot {
@@ -171,33 +150,13 @@
 }
 
 @media (max-width: 600px) {
-  .intro {
-    padding: 8vw var(--gap-m) 0;
-  }
 
   .stage {
     height: 190vw;
   }
 
-  .stage-bottom {
-    right: var(--gap-m);
-    left: var(--gap-m);
-  }
-
-  .test-lists {
-    padding: 16vw var(--gap-m);
-  }
-
-  .test-lists h2 {
-    font-size: 8vw;
-  }
-
   .test-row {
     grid-template-columns: 5vw minmax(0, 1fr);
-  }
-
-  .test-row h3 {
-    font-size: 4.8vw;
   }
 
   .dot {

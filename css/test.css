@@ -16,14 +16,12 @@ h1:focus {
   font-size: var(--text-s);
 }
 
-/* ---------- question ---------- */
-
 .question {
   display: grid;
   grid-template-columns: 8fr 4fr;
   align-items: start;
-  gap: 5vw;
-  padding: 5vw 3vw 7vw;
+  gap: var(--block);
+  padding: var(--block) var(--edge) var(--section);
 }
 
 .quiz-intro {
@@ -35,7 +33,7 @@ h1:focus {
 .question h1 {
   margin-bottom: 3.5vw;
   white-space: pre-line;
-  font-size: 3.2vw;
+  font-size: var(--title-3);
 }
 
 .answers {
@@ -83,20 +81,18 @@ h1:focus {
   text-align: center;
 }
 
-/* ---------- result ---------- */
-
 .result {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: start;
-  gap: 5vw;
-  padding: 5vw 3vw 7vw;
+  gap: var(--block);
+  padding: var(--block) var(--edge) var(--section);
 }
 
 .result h1 {
   margin-bottom: var(--gap-xl);
   color: var(--lime);
-  font-size: 4vw;
+  font-size: var(--title-2);
 }
 
 .result-text {
@@ -125,7 +121,6 @@ h1:focus {
 }
 
 #result-share {
-  color: var(--lime);
   font-size: var(--text-l);
 }
 
@@ -135,13 +130,16 @@ h1:focus {
   gap: var(--gap-s);
 }
 
+/* only "Пройти ещё раз" stays lime: one lime action per screen */
 .actions .pill {
   background: none;
+  color: var(--paper);
   font: inherit;
   font-size: var(--text-s);
   cursor: pointer;
 }
 
+.actions .pill:hover,
 .actions .pill-filled {
   background: var(--lime);
   color: var(--ink);
@@ -164,15 +162,9 @@ h1:focus {
   object-fit: cover;
 }
 
-/* ---------- adaptive ---------- */
-
 @media (max-width: 1200px) {
   .question {
     grid-template-columns: 7fr 5fr;
-  }
-
-  .question h1 {
-    font-size: 3.2vw;
   }
 
   .answers {
@@ -184,11 +176,6 @@ h1:focus {
   .question,
   .result {
     grid-template-columns: minmax(0, 1fr);
-    padding: 7vw var(--gap-l) 10vw;
-  }
-
-  .question h1 {
-    font-size: 5vw;
   }
 
   .growth {
@@ -201,10 +188,6 @@ h1:focus {
 
   .growth figcaption {
     max-width: 60vw;
-  }
-
-  .result h1 {
-    font-size: 6.5vw;
   }
 
   .result-text,
@@ -223,18 +206,6 @@ h1:focus {
 }
 
 @media (max-width: 600px) {
-  .question,
-  .result {
-    padding: 8vw var(--gap-m) 14vw;
-  }
-
-  .question h1 {
-    font-size: 5vw;
-  }
-
-  .result h1 {
-    font-size: 6.5vw;
-  }
 
   .growth img {
     width: 50vw;
