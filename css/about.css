@@ -26,6 +26,7 @@
   width: 78%;
 }
 
+/* labels are wider than the colonies, at the rim they would widen the page */
 .grows {
   padding: 0 var(--edge) var(--section);
   overflow-x: clip;
@@ -93,13 +94,13 @@
 
 .colony span {
   position: relative;
-  font: 1.4vw / var(--leading) var(--display);
+  font: 1.1vw / var(--leading) var(--display);
   text-transform: uppercase;
   -webkit-text-stroke: 0.5vw var(--paper);
   paint-order: stroke fill;
 }
 
-alive {
+.alive {
   padding: var(--section) var(--edge);
   background: var(--ink);
   color: var(--paper);
@@ -126,6 +127,7 @@ alive {
   width: 80%;
 }
 
+/* trace png is ink, needs to be light on ink */
 .alive .trace {
   filter: invert(1);
 }
@@ -136,15 +138,13 @@ alive {
   font-size: var(--text-s);
 }
 
-/* авторы */
-
 .authors {
-  padding: 8vw 3vw 10vw;
+  padding: var(--section) var(--edge);
 }
 
 .authors h2 {
-  margin-bottom: 4.5vw;
-  font-size: 4.4vw;
+  margin-bottom: var(--block);
+  font-size: var(--title-3);
 }
 
 .author-list {
@@ -163,11 +163,11 @@ alive {
 .author .crop {
   width: 29vw;
   aspect-ratio: 4 / 5;
-  background: var(--sage);
+  background: var(--grey);
 }
 
 .author h3 {
-  font-size: 1.7vw;
+  font-size: var(--title-5);
 }
 
 .author p {
@@ -244,7 +244,7 @@ alive {
   }
 
   .colony {
-    width: 32vw;
+    width: 26vw;
   }
 
   .colony span {

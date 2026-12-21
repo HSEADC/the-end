@@ -77,19 +77,16 @@
 }
 
 .post h3 {
-  max-width: 40vw;
   font-size: var(--title-4);
+  transition: color 0.2s;
 }
 
 .post p {
-  max-width: 28vw;
   font-size: var(--text-s);
 }
 
 .post:hover h3 {
-  text-decoration: underline;
-  text-decoration-thickness: var(--stroke);
-  text-underline-offset: 0.6vw;
+  color: var(--muted);
 }
 
 .tests-promo {
@@ -164,7 +161,7 @@
 
 @media (max-width: 900px) {
   .hero {
-    height: 100vw;
+    height: 85vw;
   }
 
   .hero-text {
@@ -189,11 +186,6 @@
 
   .post {
     grid-template-columns: 40vw minmax(0, 1fr);
-  }
-
-  .post h3,
-  .post p {
-    max-width: none;
   }
 
   .blobs {

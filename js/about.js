@@ -32,7 +32,8 @@ function placeColonies() {
     return {
       el,
       size: el.offsetWidth,
-      r: el.offsetWidth * 0.42, // blob is smaller than its box
+      // the blob is smaller than its box, but a long label sticks out past it
+      r: Math.max(el.offsetWidth * 0.42, el.querySelector('span').offsetWidth / 2),
       x: Math.cos(angle) * radius * 0.45,
       y: Math.sin(angle) * radius * 0.45,
       vx: Math.cos(angle + 1.6) * speed,

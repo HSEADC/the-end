@@ -171,6 +171,26 @@ img {
 
 .logo img {
   width: 3vw;
+  transform-origin: 50% 100%;
+}
+
+/* the cloud squashes and settles like jelly */
+.logo:hover img {
+  animation: jelly 0.7s ease-out;
+}
+
+@keyframes jelly {
+  30% {
+    scale: 1.12 0.88;
+  }
+
+  55% {
+    scale: 0.94 1.08;
+  }
+
+  80% {
+    scale: 1.03 0.97;
+  }
 }
 
 .logo .wordmark {
@@ -186,21 +206,21 @@ img {
 
 .header nav a:not(.pill) {
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .header nav a:not(.pill):hover {
   color: var(--lime);
 }
 
-.header nav a[aria-current],
-.light .header nav a:not(.pill):hover {
+.header nav a[aria-current] {
   text-decoration: underline;
   text-decoration-thickness: var(--line);
   text-underline-offset: 0.4vw;
 }
 
 .light .header nav a:not(.pill):hover {
-  color: inherit;
+  color: var(--muted);
 }
 
 .light {
