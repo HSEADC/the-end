@@ -1,0 +1,264 @@
+.article-head {
+  padding: 4vw 3vw 0;
+}
+
+.article-head h1 {
+  font-size: 5.5vw;
+}
+
+.dek {
+  max-width: 60vw;
+  margin: 3vw 0;
+  font-size: 1.4vw;
+  line-height: 1.5;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+  margin: 0;
+  padding-top: var(--gap-m);
+  border-top: var(--line) solid var(--ink);
+  font-size: var(--text-s);
+}
+
+.meta dt {
+  font-weight: 500;
+}
+
+.meta dd {
+  margin: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img {
+  height: auto;
+}
+
+figcaption {
+  max-width: var(--measure);
+  margin-top: var(--gap-s);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+figcaption span {
+  display: block;
+  opacity: 0.7;
+}
+
+sup a {
+  padding: 0 0.2vw;
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+
+sup a:hover {
+  background: var(--lime);
+}
+
+.lead {
+  padding: 4vw 3vw 6vw;
+}
+
+/* ---------- bands ---------- */
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 3vw;
+  padding: 0 3vw 6vw;
+}
+
+.band-side {
+  display: flex;
+  flex-direction: column;
+  gap: 3vw;
+}
+
+.band h2 {
+  font-size: 1.9vw;
+}
+
+.band-text {
+  max-width: var(--measure);
+  font-size: var(--text-l);
+  line-height: 1.65;
+}
+
+.band-text > * + * {
+  margin-top: var(--gap-l);
+}
+
+.band-text figure {
+  margin: var(--gap-xl) 0;
+}
+
+/* the micrograph has a black background, on ink it has no edges */
+.finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 3vw;
+  margin-bottom: 6vw;
+  padding: 6vw 3vw;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.finding p {
+  max-width: 80vw;
+  color: var(--lime);
+  font: 4vw / var(--leading) var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- sources ---------- */
+
+.sources {
+  margin: 0 3vw 8vw;
+  padding: 2.5vw;
+  border: var(--stroke) solid var(--ink);
+}
+
+.sources h2 {
+  margin-bottom: 2.5vw;
+  font-size: 3vw;
+}
+
+.sources-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 4vw;
+  font-size: var(--text-s);
+}
+
+.sources h3 {
+  margin-bottom: var(--gap-m);
+  font-size: 1.4vw;
+}
+
+.sources ol,
+.sources ul {
+  margin: 0;
+  padding-left: 1.5vw;
+}
+
+.sources li + li {
+  margin-top: var(--gap-m);
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- adaptive ---------- */
+
+@media (max-width: 900px) {
+  .article-head,
+  .lead,
+  .band,
+  .finding {
+    padding-right: var(--gap-l);
+    padding-left: var(--gap-l);
+  }
+
+  .article-head h1 {
+    font-size: 5.5vw;
+  }
+
+  .dek {
+    max-width: none;
+    font-size: 2.6vw;
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band h2 {
+    font-size: 5vw;
+  }
+
+  .band-side figure {
+    max-width: 60vw;
+  }
+
+  .finding p {
+    max-width: none;
+    font-size: 5vw;
+  }
+
+  .sources {
+    margin: 0 var(--gap-l) 12vw;
+    padding: var(--gap-l);
+  }
+
+  .sources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sources h2 {
+    font-size: 5vw;
+  }
+
+  .sources h3 {
+    font-size: 3vw;
+  }
+
+  .sources ol,
+  .sources ul {
+    padding-left: var(--gap-m);
+  }
+}
+
+@media (max-width: 600px) {
+  .article-head,
+  .lead,
+  .band,
+  .finding {
+    padding-right: var(--gap-m);
+    padding-left: var(--gap-m);
+  }
+
+  .article-head h1 {
+    font-size: 5.5vw;
+  }
+
+  .dek {
+    font-size: var(--text-m);
+  }
+
+  .meta {
+    grid-template-columns: 1fr;
+  }
+
+  .band h2 {
+    font-size: 5.5vw;
+  }
+
+  .band-side figure {
+    max-width: none;
+  }
+
+  .finding p {
+    font-size: 5.2vw;
+  }
+
+  .sources {
+    margin: 0 var(--gap-m) 16vw;
+  }
+
+  .sources h2 {
+    font-size: 5vw;
+  }
+
+  .sources h3 {
+    font-size: 3.6vw;
+  }
+}

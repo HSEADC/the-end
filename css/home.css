@@ -1,0 +1,295 @@
+/* ---------- hero ---------- */
+
+.hero {
+  position: relative;
+  height: 56vw;
+  overflow: hidden;
+}
+
+.hero canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* spores under the text still react to the mouse */
+.hero-text {
+  position: absolute;
+  bottom: 3vw;
+  left: 3vw;
+  display: flex;
+  align-items: flex-end;
+  gap: 3vw;
+  pointer-events: none;
+}
+
+.hero-text p {
+  max-width: 30vw;
+}
+
+.hero-text .pill {
+  pointer-events: auto;
+}
+
+/* ---------- latest ---------- */
+
+.latest {
+  padding: 8vw 3vw 10vw;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.latest h2 {
+  margin-bottom: 5vw;
+  font-size: 10.5vw;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+}
+
+.post {
+  display: grid;
+  grid-template-columns: 29vw minmax(0, 1fr);
+  gap: 3vw;
+  text-decoration: none;
+}
+
+.post .placeholder,
+.post img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+}
+
+.post-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--gap-m);
+}
+
+.post h3 {
+  max-width: 40vw;
+  font-size: 2.2vw;
+}
+
+.post p {
+  max-width: 28vw;
+  font-size: var(--text-s);
+}
+
+.post:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: var(--stroke);
+  text-underline-offset: 0.6vw;
+}
+
+/* ---------- tests ---------- */
+
+.tests-promo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4vw;
+  padding: 10vw 3vw;
+}
+
+.tests-promo h2 {
+  margin-bottom: 2.5vw;
+  color: var(--lime);
+  font-size: 3.8vw;
+}
+
+.tests-promo p {
+  max-width: 33vw;
+  margin-bottom: 3vw;
+  font-size: var(--text-m);
+}
+
+.blobs {
+  position: relative;
+  height: 42vw;
+}
+
+.blob {
+  position: absolute;
+  text-decoration: none;
+}
+
+.blob-blue {
+  top: 0;
+  left: 5%;
+  width: 60%;
+}
+
+.blob-mint {
+  top: 19vw;
+  right: 0;
+  width: 50%;
+}
+
+.blob:hover img {
+  animation: wobble 0.9s ease-out;
+}
+
+.blob span {
+  display: block;
+  margin-top: var(--gap-s);
+  font: 1.4vw / var(--leading) var(--display);
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.blob:hover span {
+  color: var(--lime);
+}
+
+@keyframes wobble {
+  25% { transform: scale(1.08, 0.92); }
+  50% { transform: scale(0.95, 1.05); }
+  75% { transform: scale(1.02, 0.98); }
+}
+
+/* ---------- adaptive ---------- */
+
+@media (max-width: 1200px) {
+  .hero-text p {
+    max-width: 40vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 100vw;
+  }
+
+  .hero-text {
+    right: var(--gap-l);
+    bottom: 5vw;
+    left: var(--gap-l);
+  }
+
+  .hero-text p {
+    max-width: 55vw;
+  }
+
+  .latest,
+  .tests-promo {
+    padding: 12vw var(--gap-l);
+  }
+
+  .tests-promo {
+    grid-template-columns: 1fr;
+  }
+
+  .tests-promo p {
+    max-width: none;
+  }
+
+  .posts {
+    gap: 4vw;
+  }
+
+  .post {
+    grid-template-columns: 40vw minmax(0, 1fr);
+  }
+
+  .post h3 {
+    font-size: 2.8vw;
+  }
+
+  .post h3,
+  .post p {
+    max-width: none;
+  }
+
+  .tests-promo h2 {
+    font-size: 7vw;
+  }
+
+  .blobs {
+    height: 80vw;
+  }
+
+  .blob-mint {
+    top: 36vw;
+  }
+
+  .blob span {
+    font-size: 3vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: 150vw;
+  }
+
+  .hero-text {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-m);
+    right: var(--gap-m);
+    left: var(--gap-m);
+  }
+
+  .hero-text p {
+    max-width: none;
+  }
+
+  .latest,
+  .tests-promo {
+    padding: 16vw var(--gap-m);
+  }
+
+  .latest h2 {
+    font-size: 11vw;
+  }
+
+  .posts {
+    gap: 10vw;
+  }
+
+  .post {
+    grid-template-columns: 1fr;
+    gap: var(--gap-m);
+  }
+
+  .post h3 {
+    font-size: 5vw;
+  }
+
+  .tests-promo h2 {
+    font-size: 7vw;
+  }
+
+  .blobs {
+    display: flex;
+    flex-direction: column;
+    gap: 10vw;
+    height: auto;
+    margin-top: 8vw;
+  }
+
+  .blob {
+    position: static;
+  }
+
+  .blob-blue {
+    width: 80%;
+  }
+
+  .blob-mint {
+    align-self: flex-end;
+    width: 70%;
+  }
+
+  .blob span {
+    font-size: 4.2vw;
+  }
+}

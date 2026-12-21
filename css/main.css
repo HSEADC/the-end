@@ -1,0 +1,347 @@
+@font-face {
+  font-family: Zhirok;
+  src: url(../fonts/zhirok.ttf) format("truetype");
+  font-display: block;
+}
+
+:root {
+  --ink: #121410;
+  --paper: #f2fdfa;
+  --lime: #d6f24a;
+  --sage: #b9c9c0;
+  --grey: #d3d8d6;
+
+  --display: Zhirok, "Arial Black", sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+
+  --stroke: 4px;
+  --line: 2px;
+
+  /* Zhirok is heavy: below 1.25 the lines of a heading run into each other */
+  --leading: 1.25;
+
+  --text-xs: 13px;
+  --text-s: 15px;
+  --text-m: 17px;
+  --text-l: 18px;
+  --measure: 600px;
+
+  --gap-s: 8px;
+  --gap-m: 16px;
+  --gap-l: 24px;
+  --gap-xl: 40px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 16px/1.6 var(--mono);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: var(--leading);
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: var(--line) solid var(--lime);
+  outline-offset: var(--line);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- wordmark, buttons, photos ---------- */
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--display);
+  line-height: var(--leading);
+}
+
+.wordmark i {
+  width: 1vw;
+  height: 0.4vw;
+  margin: 0 0.3vw;
+  background: currentColor;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1vw 2vw;
+  border: var(--line) solid currentColor;
+  border-radius: 100vw;
+  color: var(--lime);
+  font-size: var(--text-s);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pill:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--grey);
+  color: #4a524e;
+  font-size: var(--text-s);
+}
+
+/* png used only as a mask */
+.crop {
+  aspect-ratio: 5 / 4;
+  mask: url(../assets/colony-live.png) center / contain no-repeat;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-l);
+  padding: 1.5vw 3vw;
+}
+
+.header-hero {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.logo img {
+  width: 3vw;
+}
+
+.logo .wordmark {
+  font-size: 1.7vw;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5vw;
+  font-size: var(--text-s);
+}
+
+.header nav a:not(.pill) {
+  text-decoration: none;
+}
+
+.header nav a:not(.pill):hover {
+  color: var(--lime);
+}
+
+.header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.4vw;
+}
+
+/* ---------- light pages ---------- */
+
+.light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.light .logo,
+.light .pill {
+  color: var(--ink);
+}
+
+.light .pill:hover {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.light .header nav a:not(.pill):hover {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.4vw;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  padding: 4.5vw 3vw 0;
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.footer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gap-xl);
+  font-size: var(--text-s);
+}
+
+.footer-top p {
+  max-width: 30vw;
+}
+
+.footer-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2vw;
+}
+
+/* cuts off the bottom of END */
+.footer-logo {
+  height: 26vw;
+  margin-top: 4.5vw;
+  overflow: hidden;
+  font: 17vw / 0.9 var(--display);
+  white-space: nowrap;
+}
+
+.footer-logo span {
+  display: flex;
+  align-items: center;
+}
+
+/* Zhirok caps sit high, this lifts the bar to their middle */
+.footer-logo i {
+  width: 10.5vw;
+  height: 3vw;
+  margin: 0 2vw 10vw 0;
+  background: var(--ink);
+}
+
+/* ---------- adaptive ---------- */
+
+@media (max-width: 900px) {
+  .header {
+    padding: var(--gap-m) var(--gap-l);
+  }
+
+  .logo img {
+    width: 6vw;
+  }
+
+  .logo .wordmark {
+    font-size: 3.5vw;
+  }
+
+  .wordmark i {
+    width: 2vw;
+    height: 0.7vw;
+    margin: 0 0.6vw;
+  }
+
+  .pill {
+    padding: 2vw 3.5vw;
+  }
+
+  .footer {
+    padding: var(--gap-xl) var(--gap-l) 0;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-top p {
+    max-width: none;
+  }
+
+  .footer-top nav {
+    gap: var(--gap-l);
+  }
+}
+
+@media (max-width: 600px) {
+  /* TODO: phone menu, not designed yet */
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-s);
+    padding: var(--gap-m);
+  }
+
+  .header nav {
+    flex-wrap: wrap;
+    gap: var(--gap-m);
+  }
+
+  .logo img {
+    width: 9vw;
+  }
+
+  .logo .wordmark {
+    font-size: 5vw;
+  }
+
+  .wordmark i {
+    width: 2.5vw;
+    height: 1vw;
+    margin: 0 0.8vw;
+  }
+
+  .pill {
+    padding: 2.5vw 5vw;
+  }
+
+  .footer {
+    padding: var(--gap-xl) var(--gap-m) 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
