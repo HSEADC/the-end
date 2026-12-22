@@ -15,7 +15,8 @@
 
 <header class="header">
   <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></a>
-  <nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav class="menu" id="menu">
     <a href="articles.html">Статьи</a>
     <a href="tests.html">Тесты</a>
     <a href="about.html" aria-current="page">О нас</a>
@@ -38,7 +39,7 @@
 
   <section class="grows">
     <h2>Что здесь растёт</h2>
-    <p>Четыре темы статей и два вида тестов. Колонию можно бросить или нажать, чтобы перейти.</p>
+    <p>Четыре темы статей и два вида тестов. Колонию можно подбросить, а нажатием открыть раздел.</p>
     <div class="dish" id="dish">
       <a class="colony colony-lime" href="articles.html" style="--turn: 20deg"><span>Биология</span></a>
       <a class="colony colony-lime" href="articles.html" style="--turn: 140deg"><span>Общество</span></a>
@@ -81,21 +82,33 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-top">
-    <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
-    <nav>
+  <div class="footer-end">
+    <h2>Вы дошли до конца</h2>
+    <a class="pill" href="#">Наверх</a>
+  </div>
+  <div class="footer-links">
+    <div>
+      <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
+      <small>© 2026 Post-End. Университетский медиапроект о конце света.</small>
+    </div>
+    <nav aria-label="Разделы">
       <a href="articles.html">Статьи</a>
       <a href="tests.html">Тесты</a>
       <a href="about.html">О нас</a>
-      <a href="styleguide/">Стайлгайд</a>
+    </nav>
+    <nav aria-label="Проект">
+      <a href="test.html">Пройти тест</a>
+      <a href="styleguide.html">Стайлгайд</a>
     </nav>
   </div>
   <div class="footer-logo" aria-hidden="true">
     <span>POST</span>
     <span><i></i>END</span>
+    <img src="assets/colony-live.png" alt="">
   </div>
 </footer>
 
+<script src="js/menu.js"></script>
 <script src="js/about.js"></script>
 </body>
 </html>

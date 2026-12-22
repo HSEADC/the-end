@@ -12,7 +12,6 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const hero = document.getElementById('hero');
 const canvas = document.getElementById('hero-canvas');
-const header = document.querySelector('.header');
 const heroText = document.querySelector('.hero-text');
 
 let mouse = { x: 0, y: 0, on: false };
@@ -26,7 +25,7 @@ if (checkElements()) {
 }
 
 function checkElements() {
-  return hero && canvas && header && heroText;
+  return hero && canvas && heroText;
 }
 
 function startHero() {
@@ -91,7 +90,7 @@ function restartOnResize() {
 }
 
 function drawHeadline(ctx, w, h) {
-  const top = header.offsetHeight + h * 0.02;
+  const top = h * 0.04;
   const bottom = h - heroText.offsetTop + h * 0.03;
   const side = Math.min(30, w * 0.04);
 

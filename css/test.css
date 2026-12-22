@@ -145,13 +145,11 @@ h1:focus {
   color: var(--ink);
 }
 
-/* the Гниль card is ink like the page, the frame keeps it a card */
 .result-image {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: var(--stroke) solid var(--sage);
 }
 
 .result-image img {

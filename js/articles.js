@@ -26,7 +26,7 @@ function filterRows() {
 
 function showPreview() {
   list.addEventListener('pointermove', (e) => {
-    const row = e.target.closest('.row');
+    const row = e.target.closest('a.row');
     preview.hidden = !row;
     if (!row) return;
 

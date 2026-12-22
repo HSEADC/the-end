@@ -15,7 +15,8 @@
 
 <header class="header">
   <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></a>
-  <nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav class="menu" id="menu">
     <a href="articles.html" aria-current="page">Статьи</a>
     <a href="tests.html">Тесты</a>
     <a href="about.html">О нас</a>
@@ -149,19 +150,32 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-top">
-    <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
-    <nav>
+  <div class="footer-end">
+    <h2>Вы дошли до конца</h2>
+    <a class="pill" href="#">Наверх</a>
+  </div>
+  <div class="footer-links">
+    <div>
+      <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
+      <small>© 2026 Post-End. Университетский медиапроект о конце света.</small>
+    </div>
+    <nav aria-label="Разделы">
       <a href="articles.html">Статьи</a>
       <a href="tests.html">Тесты</a>
       <a href="about.html">О нас</a>
-      <a href="styleguide/">Стайлгайд</a>
+    </nav>
+    <nav aria-label="Проект">
+      <a href="test.html">Пройти тест</a>
+      <a href="styleguide.html">Стайлгайд</a>
     </nav>
   </div>
   <div class="footer-logo" aria-hidden="true">
     <span>POST</span>
     <span><i></i>END</span>
+    <img src="assets/colony-live.png" alt="">
   </div>
 </footer>
+
+<script src="js/menu.js"></script>
 </body>
 </html>

@@ -15,7 +15,8 @@
 
 <header class="header">
   <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></a>
-  <nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav class="menu" id="menu">
     <a href="articles.html" aria-current="page">Статьи</a>
     <a href="tests.html">Тесты</a>
     <a href="about.html">О нас</a>
@@ -27,7 +28,7 @@
   <section class="intro">
     <h1>Статьи</h1>
     <div class="intro-row">
-      <p>Всё, что мы написали. Новое сверху.</p>
+      <p>Все материалы, новые сверху.</p>
       <div class="filters" role="group" aria-label="Темы">
       <button type="button" class="pill" data-topic="all" aria-pressed="true">Все</button>
       <button type="button" class="pill" data-topic="biology" aria-pressed="false">Биология</button>
@@ -40,7 +41,7 @@
 
   <section class="feature">
     <a href="article-2.html">
-      <img class="crop" src="assets/articles/l4d-cover.jpg" alt="Зелёная рука заражённого с обложки Left 4 Dead">
+      <div class="cover-art cover-1"><img src="assets/articles/l4d-cover.jpg" alt="Зелёная рука заражённого с обложки Left 4 Dead"></div>
       <div class="feature-text">
         <p class="topic">Общество</p>
         <h2>Сосед укусил соседа<br>Во что играем?</h2>
@@ -58,20 +59,32 @@
         <p>Что мешает грибу из The Last of Us проделать с человеком то же, что с муравьём.</p>
       </div>
     </a>
-    <a class="row" href="article.html" data-topic="society">
+    <div class="row infected" data-topic="society">
+      <div class="infected-body" aria-hidden="true">
       <h3>Как распознать ложь</h3>
       <div>
         <p class="topic">Общество</p>
         <p>Слухи во время кризиса: откуда берутся и кто пускает их первым.</p>
       </div>
-    </a>
-    <a class="row" href="article.html" data-topic="archive">
+      </div>
+      <div class="quarantine">
+        <img src="assets/sign-mold.svg" alt="">
+        <p><b>Карантин.</b> Здесь завелась плесень, материал закрыт до очистки.</p>
+      </div>
+    </div>
+    <div class="row infected" data-topic="archive">
+      <div class="infected-body" aria-hidden="true">
       <h3>Сигнал съела сырость</h3>
       <div>
         <p class="topic">Архив</p>
         <p>Что станет с серверной, если перестать платить за кондиционер.</p>
       </div>
-    </a>
+      </div>
+      <div class="quarantine">
+        <img src="assets/sign-mold.svg" alt="">
+        <p><b>Карантин.</b> Здесь завелась плесень, материал закрыт до очистки.</p>
+      </div>
+    </div>
     <a class="row" href="article.html" data-topic="society">
       <h3>Конец света по расписанию</h3>
       <div>
@@ -79,13 +92,19 @@
         <p>Почему предсказанные даты не сбываются, а в них всё равно верят.</p>
       </div>
     </a>
-    <a class="row" href="article.html" data-topic="biology">
+    <div class="row infected" data-topic="biology">
+      <div class="infected-body" aria-hidden="true">
       <h3>Хлеб на столе</h3>
       <div>
         <p class="topic">Биология</p>
         <p>Неделя из жизни буханки в эвакуированной квартире.</p>
       </div>
-    </a>
+      </div>
+      <div class="quarantine">
+        <img src="assets/sign-mold.svg" alt="">
+        <p><b>Карантин.</b> Здесь завелась плесень, материал закрыт до очистки.</p>
+      </div>
+    </div>
     <a class="row" href="article.html" data-topic="ruins">
       <h3>Кто ухаживает за руинами</h3>
       <div>
@@ -112,21 +131,33 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-top">
-    <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
-    <nav>
+  <div class="footer-end">
+    <h2>Вы дошли до конца</h2>
+    <a class="pill" href="#">Наверх</a>
+  </div>
+  <div class="footer-links">
+    <div>
+      <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
+      <small>© 2026 Post-End. Университетский медиапроект о конце света.</small>
+    </div>
+    <nav aria-label="Разделы">
       <a href="articles.html">Статьи</a>
       <a href="tests.html">Тесты</a>
       <a href="about.html">О нас</a>
-      <a href="styleguide/">Стайлгайд</a>
+    </nav>
+    <nav aria-label="Проект">
+      <a href="test.html">Пройти тест</a>
+      <a href="styleguide.html">Стайлгайд</a>
     </nav>
   </div>
   <div class="footer-logo" aria-hidden="true">
     <span>POST</span>
     <span><i></i>END</span>
+    <img src="assets/colony-live.png" alt="">
   </div>
 </footer>
 
+<script src="js/menu.js"></script>
 <script src="js/articles.js"></script>
 </body>
 </html>

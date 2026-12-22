@@ -63,6 +63,20 @@ Change these in `main.css` only; page stylesheets don't repeat them at breakpoin
 - Game covers in articles share one 3:4 frame.
 - Every image has a credit line under it and a row in the article's image sources.
 
+## Header and footer
+
+- The header is pinned to the top: Ink on dark pages, Paper on light ones. On phones (≤600px) the links fold behind a "Меню" button.
+- The wordmark is one size everywhere: `--wordmark` 22px, `--logo` 36px.
+- The footer is Lime: "Вы дошли до конца", a back-to-top button, links in columns, and a colony slowly growing over the giant POST-END.
+
+## Covers, quarantine and signs
+
+- `.cover-art`: article covers. Lime bites into the top of the photo with one of three masks (`cover-1/2/3.svg`); neighbouring cards use different ones.
+- `.infected` + `.quarantine`: a closed or unfinished piece. Blurred, not clickable, with the mold warning sign and the note "Карантин".
+- `sign-mold.svg`: warning sign for quarantine. `sign-radiation.png`: tab icon and avatar.
+
+The full visual guide is `styleguide.html`.
+
 ## Breakpoints
 
 1200, 900 and 600px.

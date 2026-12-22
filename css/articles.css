@@ -67,14 +67,13 @@
   text-decoration: none;
 }
 
-.feature .crop {
-  width: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease-out;
+.feature .cover-art {
+  aspect-ratio: 5 / 4;
+  transition: scale 0.6s ease-out;
 }
 
-.feature a:hover .crop {
-  transform: scale(1.02) rotate(1deg);
+.feature a:hover .cover-art {
+  scale: 1.02;
 }
 
 .feature-text {
@@ -108,7 +107,7 @@
   text-decoration: none;
 }
 
-.row:hover {
+a.row:hover {
   background: var(--lime);
 }
 
