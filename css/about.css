@@ -24,9 +24,6 @@
 .story .sticker {
   justify-self: end;
   width: 24vw;
-  /* the tilt pushes the corners out, the margin keeps them inside the page edge */
-  margin: var(--gap-l);
-  rotate: 6deg;
 }
 
 /* labels are wider than the colonies, at the rim they would widen the page */
@@ -126,15 +123,6 @@
   width: auto;
   height: 9vw;
   margin-bottom: var(--gap-l);
-}
-
-/* stickers lean different ways, as if slapped on by hand */
-.principle:nth-child(odd) img {
-  rotate: 354deg;
-}
-
-.principle:nth-child(even) img {
-  rotate: 5deg;
 }
 
 .principle h3 {

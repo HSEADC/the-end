@@ -1448,7 +1448,6 @@ async function aboutScreen(page, size, x, y) {
     const mask = inst('Стикер/противогаз');
     mask.name = 'Стикер';
     mask.rescale(size.phone ? 1.2 : 1.9);
-    mask.rotation = 354;
     story.appendChild(mask);
 
     const grows = AL('VERTICAL', { name: 'Что здесь растёт', fill: 'paper', pad: [0, size.edge, size.section, size.edge], gap: 'gap-l' });
@@ -1477,7 +1476,6 @@ async function aboutScreen(page, size, x, y) {
     for (const [i, [sticker, name, text]] of items.entries()) {
       const item = AL('VERTICAL', { name, gap: 'gap-s', w: itemW });
       const pic = inst(sticker);
-      pic.rotation = i % 2 ? 355 : 6;
       const holder = AL('VERTICAL', { name: 'Стикер', pad: [0, 0, 16, 0] });
       holder.appendChild(pic);
       item.appendChild(holder);
