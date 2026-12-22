@@ -21,9 +21,10 @@
   line-height: 1.65;
 }
 
-.story .crop {
+.story .mold {
   justify-self: end;
-  width: 78%;
+  width: 32vw;
+  height: auto;
 }
 
 /* labels are wider than the colonies, at the rim they would widen the page */
@@ -100,42 +101,39 @@
   paint-order: stroke fill;
 }
 
-.alive {
+.principles {
   padding: var(--section) var(--edge);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--sage);
 }
 
-.alive h2 {
+.principles h2 {
   margin-bottom: var(--block);
-  color: var(--lime);
   font-size: var(--title-3);
 }
 
-.alive-grid {
+.principle-list {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: var(--block);
-}
-
-.alive figure {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--block) var(--gap-xl);
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.alive img {
-  width: 80%;
+.principle img {
+  width: auto;
+  height: 9vw;
+  margin-bottom: var(--gap-l);
 }
 
-/* trace png is ink, needs to be light on ink */
-.alive .trace {
-  filter: invert(1);
+.principle h3 {
+  margin-bottom: var(--gap-s);
+  font-size: var(--title-5);
 }
 
-.alive figcaption {
-  max-width: 29vw;
-  margin-top: var(--gap-l);
+.principle p {
   font-size: var(--text-s);
+  line-height: 1.6;
 }
 
 .authors {
@@ -173,8 +171,9 @@
     grid-template-columns: 1fr;
   }
 
-  .story .crop {
+  .story .mold {
     justify-self: start;
+    width: 40vw;
   }
 
   .grows p {
@@ -195,18 +194,28 @@
     -webkit-text-stroke: 0.8vw var(--paper);
   }
 
-  .alive figcaption {
-    max-width: none;
+  .principle-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .principle img {
+    height: 16vw;
+  }
 }
 
 @media (max-width: 600px) {
-  .story .crop {
-    width: 100%;
+  .story .mold {
+    width: 60vw;
   }
 
-  .alive-grid,
+  .principle-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .principle img {
+    height: 28vw;
+  }
+
   .dish {
     width: 88vw;
   }
