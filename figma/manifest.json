@@ -1,0 +1,9 @@
+{
+  "name": "Пост-энд: UI kit и прототип",
+  "id": "post-end-kit-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}
