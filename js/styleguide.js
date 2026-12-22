@@ -6,7 +6,7 @@ const FILL_FADE = 2.5;
 const TRACE_FADE = 2;
 
 // characters Zhirok can't draw
-const ZHIROK_MISSING = /[-–—.'’‘"“”«»()\[\];]/g;
+const HEADLINE_SKIP = /[-–—.'’‘"“”«»()\[\];]/g;
 
 const palette = getComputedStyle(document.documentElement);
 const INK = palette.getPropertyValue('--ink').trim();
@@ -21,7 +21,6 @@ const colourButtons = document.querySelectorAll('[data-hex]');
 const copied = document.querySelector('.copied');
 const testerInput = document.getElementById('tester-input');
 const testerOut = document.getElementById('tester-out');
-const testerNote = document.getElementById('tester-note');
 const gridToggle = document.getElementById('grid-toggle');
 const chips = document.getElementById('chips');
 const tocLinks = document.querySelectorAll('.toc nav a');
@@ -103,13 +102,9 @@ function copyColours() {
 }
 
 function testHeadline() {
+  // headlines are set without this punctuation
   const update = () => {
-    const text = testerInput.value;
-    const dropped = text.match(ZHIROK_MISSING);
-    testerOut.textContent = text.replace(ZHIROK_MISSING, '');
-    testerNote.textContent = dropped
-      ? `Zhirok не рисует ${[...new Set(dropped)].join(' ')} — эти знаки пропали. Перепишите заголовок.`
-      : 'Все знаки на месте.';
+    testerOut.textContent = testerInput.value.replace(HEADLINE_SKIP, '').replace(/ {2,}/g, ' ');
   };
   testerInput.addEventListener('input', update);
   update();

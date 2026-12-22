@@ -24,7 +24,7 @@ All values live as variables in `css/main.css`; pages use the names, never raw v
 
 - **Zhirok** for headings, always uppercase. Line height `--leading: 1.25`; below that the lines touch.
 - **Geist Mono** for everything else.
-- Zhirok has no `.` `-` `–` `—` or quotation marks. Headings drop the full stop and break the line instead; keep quotes and dashes out of headings.
+- Headings have no full stops, dashes or quotation marks: a second sentence starts on a new line.
 - Cyrillic in Zhirok is wide (about 1.65em a letter). Check the longest word of a heading at 390px.
 
 | Token | Desktop | ≤900px | ≤600px | Used for |

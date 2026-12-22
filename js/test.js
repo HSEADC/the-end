@@ -41,7 +41,7 @@ function startQuiz() {
 
 function showQuestion() {
   const question = QUIZ.questions[step];
-  // Zhirok has no full stop, so every sentence goes on its own line
+  // headings break the line instead of using a full stop
   questionText.textContent = question.text.split(/\.\s+/).join('\n');
   quizIntro.hidden = step > 0;
 
