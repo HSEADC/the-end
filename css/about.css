@@ -148,34 +148,26 @@
 }
 
 .author-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6.5vw;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--block);
 }
 
-.author {
-  display: flex;
-  flex-direction: column;
-  gap: 1.4vw;
-  width: 33vw;
+.author-card {
+  margin: 0;
 }
 
-.author .crop {
-  width: 29vw;
-  aspect-ratio: 4 / 5;
-  background: var(--grey);
-}
-
-.author h3 {
-  font-size: var(--title-5);
-}
-
-.author p {
-  max-width: 28vw;
-  font-size: var(--text-s);
+.author-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: var(--line) solid var(--ink);
 }
 
 @media (max-width: 900px) {
+  .author-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
   .intro h1 {
     max-width: none;
@@ -211,33 +203,14 @@
     max-width: none;
   }
 
-  .author {
-    width: auto;
-    flex: 1;
-    gap: var(--gap-m);
-  }
-
-  .author .crop {
-    width: 100%;
-  }
-
-  .author p {
-    max-width: none;
-  }
 }
 
 @media (max-width: 600px) {
-
   .story .crop {
     width: 100%;
   }
 
   .alive-grid,
-  .author-list {
-    grid-template-columns: 1fr;
-    flex-direction: column;
-    gap: 12vw;
-  }
 
   .dish {
     width: 88vw;

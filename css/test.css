@@ -56,8 +56,9 @@ h1:focus {
   transition: background 0.15s;
 }
 
-.answer:hover {
-  background: var(--lime);
+.answer:hover,
+.answer:active {
+  background: var(--blue);
 }
 
 .growth {
@@ -132,16 +133,22 @@ h1:focus {
 
 /* only "Пройти ещё раз" stays lime: one lime action per screen */
 .actions .pill {
-  background: none;
   color: var(--paper);
   font: inherit;
   font-size: var(--text-s);
   cursor: pointer;
 }
 
-.actions .pill:hover,
 .actions .pill-filled {
+  border-color: var(--lime);
   background: var(--lime);
+  color: var(--ink);
+}
+
+.actions .pill:hover,
+.actions .pill:active {
+  border-color: var(--blue);
+  background: var(--blue);
   color: var(--ink);
 }
 

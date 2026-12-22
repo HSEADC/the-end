@@ -31,8 +31,8 @@ function showPreview() {
     if (!row) return;
 
     const box = list.getBoundingClientRect();
-    preview.style.left = `${e.clientX - box.left + 36}px`;
-    preview.style.top = `${e.clientY - box.top - 150}px`;
+    preview.style.left = `${e.clientX - box.left + 24}px`;
+    preview.style.top = `${e.clientY - box.top - preview.offsetHeight / 2}px`;
   });
 
   list.addEventListener('pointerleave', () => {

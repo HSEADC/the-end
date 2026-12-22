@@ -1,17 +1,17 @@
 const palette = getComputedStyle(document.documentElement);
 const INK = palette.getPropertyValue('--ink').trim();
 const SAGE = palette.getPropertyValue('--sage').trim();
-const MINT = palette.getPropertyValue('--mint').trim();
 const BLUE = palette.getPropertyValue('--blue').trim();
+const GREY = palette.getPropertyValue('--grey').trim();
 
 // where each colony lives, as a share of the stage; phones get a narrow zigzag instead
 const TESTS = [
-  { title: 'Бункер или миф?', lines: ['БУНКЕР', 'ИЛИ МИФ?'], color: MINT, x: 0.15, y: 0.22, phone: [0.27, 0.08] },
+  { title: 'Бункер или миф?', lines: ['БУНКЕР', 'ИЛИ МИФ?'], color: GREY, soon: true, x: 0.15, y: 0.22, phone: [0.27, 0.08] },
   { title: 'Кто ты после конца света?', lines: ['КТО ТЫ ПОСЛЕ', 'КОНЦА СВЕТА?'], color: BLUE, x: 0.48, y: 0.17, phone: [0.72, 0.18] },
-  { title: 'Как падают империи?', lines: ['КАК ПАДАЮТ', 'ИМПЕРИИ?'], color: MINT, x: 0.82, y: 0.22, phone: [0.28, 0.33] },
-  { title: 'Что ты спасёшь?', lines: ['ЧТО ТЫ', 'СПАСЁШЬ?'], color: BLUE, x: 0.8, y: 0.58, phone: [0.72, 0.43] },
-  { title: 'Где ты спрячешься?', lines: ['ГДЕ ТЫ', 'СПРЯЧЕШЬСЯ?'], color: BLUE, x: 0.2, y: 0.58, phone: [0.28, 0.58] },
-  { title: 'Кто ест пластик?', lines: ['КТО ЕСТ', 'ПЛАСТИК?'], color: MINT, x: 0.5, y: 0.62, phone: [0.72, 0.68] },
+  { title: 'Как падают империи?', lines: ['КАК ПАДАЮТ', 'ИМПЕРИИ?'], color: GREY, soon: true, x: 0.82, y: 0.22, phone: [0.28, 0.33] },
+  { title: 'Что ты спасёшь?', lines: ['ЧТО ТЫ', 'СПАСЁШЬ?'], color: GREY, soon: true, x: 0.8, y: 0.58, phone: [0.72, 0.43] },
+  { title: 'Где ты спрячешься?', lines: ['ГДЕ ТЫ', 'СПРЯЧЕШЬСЯ?'], color: GREY, soon: true, x: 0.2, y: 0.58, phone: [0.28, 0.58] },
+  { title: 'Кто ест пластик?', lines: ['КТО ЕСТ', 'ПЛАСТИК?'], color: GREY, soon: true, x: 0.5, y: 0.62, phone: [0.72, 0.68] },
 ];
 
 // which colonies are joined by a strand
@@ -309,6 +309,8 @@ function dragColonies() {
 }
 
 function pick(index) {
+  // grey colonies are tests that aren't ready yet
+  if (TESTS[index].soon) return;
   picked = index;
   start.textContent = `Начать: ${TESTS[index].title}`;
 }

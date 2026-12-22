@@ -12,7 +12,7 @@ All values live as variables in `css/main.css`; pages use the names, never raw v
 | `--lime` | #D6F24A | live mold: display type on Ink and one call to action per screen |
 | `--sage` | #B9C9C0 | quiet middle surface (Tests stage), muted text on Ink |
 | `--mint` | #B1E7B2 | knowledge tests |
-| `--blue` | #95C6FF | personality tests |
+| `--blue` | #95C6FF | personality tests; every active state: buttons under the cursor, pressed or selected, highlighted rows |
 | `--grey` | #D3D8D6 | photo placeholders |
 | `--muted` | #4A524E | captions, credits and placeholder labels on light |
 
@@ -24,7 +24,7 @@ All values live as variables in `css/main.css`; pages use the names, never raw v
 
 - **Zhirok** for headings, always uppercase. Line height `--leading: 1.25`; below that the lines touch.
 - **Geist Mono** for everything else.
-- Zhirok has no `.` `-` `–` `—` or quotation marks. Headings drop the full stop and break the line instead; keep quotes and dashes out of headings.
+- Headings have no full stops, dashes or quotation marks: a second sentence starts on a new line.
 - Cyrillic in Zhirok is wide (about 1.65em a letter). Check the longest word of a heading at 390px.
 
 | Token | Desktop | ≤900px | ≤600px | Used for |
@@ -55,6 +55,8 @@ Change these in `main.css` only; page stylesheets don't repeat them at breakpoin
 - `.pill`: rounded outline button. Lime on dark, Ink on light; fills with Lime on hover.
 - `.crop`: photos cut into a colony shape with the `colony-live.png` mask.
 - `.placeholder`: grey block with the word Фото, until real photos arrive.
+- The Articles list shows a small vector colony (`mold.svg`) next to the cursor instead of a photo preview.
+- On touch screens there is no hover: the row, card or test in the middle of the screen gets the `.in-view` highlight instead (`js/highlight.js`).
 - Mold dot texture lives inside shapes only.
 
 ## Imagery
@@ -66,8 +68,8 @@ Change these in `main.css` only; page stylesheets don't repeat them at breakpoin
 ## Header and footer
 
 - The header is pinned to the top: Ink on dark pages, Paper on light ones. On phones (≤600px) the links fold behind a "Меню" button.
-- The wordmark is one size everywhere: `--wordmark` 22px, `--logo` 36px.
-- The footer is Lime: "Вы дошли до конца", a back-to-top button, links in columns, and a colony slowly growing over the giant POST-END.
+- The wordmark reads ПОСТ-ЭНД and is one size everywhere: `--wordmark` 22px, `--logo` 36px. On phones the header drops the small cloud so the title and "Меню" fit one row.
+- The footer is the ПОСТ-ЭНД artwork (`assets/footer.jpg`) on Ink, with a slim row of links, © and a back-to-top button.
 
 ## Covers, quarantine and signs
 

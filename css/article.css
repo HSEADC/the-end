@@ -62,7 +62,7 @@ sup a {
 }
 
 sup a:hover {
-  background: var(--lime);
+  background: var(--blue);
 }
 
 .lead {

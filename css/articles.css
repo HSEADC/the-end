@@ -26,15 +26,9 @@
 }
 
 .filters .pill {
-  background: none;
   font: inherit;
   font-size: var(--text-s);
   cursor: pointer;
-}
-
-.filters .pill[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--paper);
 }
 
 .topic {
@@ -55,7 +49,8 @@
 }
 
 .feature a:hover .pill {
-  background: var(--lime);
+  border-color: var(--blue);
+  background: var(--blue);
   color: var(--ink);
 }
 
@@ -107,8 +102,9 @@
   text-decoration: none;
 }
 
-a.row:hover {
-  background: var(--lime);
+a.row:hover,
+a.row.in-view {
+  background: var(--blue);
 }
 
 /* display: grid on these overrides [hidden] */
@@ -125,15 +121,20 @@ a.row:hover {
   font-size: var(--text-s);
 }
 
+/* a small colony follows the cursor over the list */
 .preview {
   position: absolute;
   z-index: 3;
-  width: 21vw;
+  width: 5vw;
   pointer-events: none;
 }
 
-@media (max-width: 900px) {
+.preview img {
+  display: block;
+  width: 100%;
+}
 
+@media (max-width: 900px) {
   .intro-row p {
     max-width: none;
   }

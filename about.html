@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>О нас | Post-End</title>
+<title>О нас | Пост-энд</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
 <link rel="icon" href="assets/favicon.png">
@@ -14,7 +14,7 @@
 <body class="light">
 
 <header class="header">
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></a>
+  <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">ПОСТ<i></i>ЭНД</span></a>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
   <nav class="menu" id="menu">
     <a href="articles.html">Статьи</a>
@@ -31,7 +31,7 @@
 
   <section class="story">
     <div>
-      <p>Post-End — университетский медиапроект о конце света: каким его показывают в кино и играх, чего мы боимся и что останется после нас.</p>
+      <p>Пост-энд — медиа о конце света: каким его показывают в кино и играх, чего мы боимся и что останется после нас.</p>
       <p>Наш символ — плесень. Ей не нужны люди: она растёт на хлебе, бумаге и проводах и живёт на том, что осталось.</p>
     </div>
     <div class="crop placeholder">Фото</div>
@@ -67,48 +67,33 @@
   <section class="authors">
     <h2>Авторы</h2>
     <div class="author-list">
-    <div class="author">
-      <div class="crop placeholder">Фото</div>
-      <h3>[Имя автора]</h3>
-      <p>[Строчка о том, о чём ты пишешь и почему]</p>
-    </div>
-    <div class="author">
-      <div class="crop placeholder">Фото</div>
-      <h3>[Имя автора]</h3>
-      <p>[Строчка о том, о чём ты пишешь и почему]</p>
-    </div>
+    <figure class="author-card">
+      <img src="assets/authors/riarim.png" width="1000" height="583" alt="Удостоверение полевого корреспондента последних дней: RiaRim. Специализация: зомби-апокалипсис, пандемия, антиутопия. Навык выживания: Пережила три волны: чума, ковид и Plants vs Zombies.">
+    </figure>
+    <figure class="author-card">
+      <img src="assets/authors/m-reznik.png" width="1000" height="583" alt="Удостоверение полевого корреспондента последних дней: M.Reznik. Специализация: ядерная зима, зомби-апокалипсис, постапокалипсис. Навык выживания: Найдёт работающий плеер даже среди руин.">
+    </figure>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="footer-end">
-    <h2>Вы дошли до конца</h2>
-    <a class="pill" href="#">Наверх</a>
-  </div>
+  <img class="footer-art" src="assets/footer.jpg" width="1920" height="640" alt="Пост-энд">
   <div class="footer-links">
-    <div>
-      <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
-      <small>© 2026 Post-End. Университетский медиапроект о конце света.</small>
-    </div>
     <nav aria-label="Разделы">
       <a href="articles.html">Статьи</a>
       <a href="tests.html">Тесты</a>
       <a href="about.html">О нас</a>
-    </nav>
-    <nav aria-label="Проект">
       <a href="test.html">Пройти тест</a>
       <a href="styleguide.html">Стайлгайд</a>
     </nav>
-  </div>
-  <div class="footer-logo" aria-hidden="true">
-    <span>POST</span>
-    <span><i></i>END</span>
-    <img src="assets/colony-live.png" alt="">
+    <small>© 2026 Пост-энд. Медиа о конце света.</small>
+    <a class="pill" href="#">Наверх</a>
   </div>
 </footer>
 
 <script src="js/menu.js"></script>
+<script src="js/highlight.js"></script>
 <script src="js/about.js"></script>
 </body>
 </html>
