@@ -126,8 +126,13 @@ a.post.in-view h3 {
   width: 50%;
 }
 
-.blob:hover img {
+a.blob:hover img {
   animation: wobble 0.9s ease-out;
+}
+
+/* a test that isn't ready yet: faded and not clickable */
+.blob.soon {
+  opacity: 0.45;
 }
 
 .blob span {
@@ -138,7 +143,7 @@ a.post.in-view h3 {
   transition: color 0.2s;
 }
 
-.blob:hover span {
+a.blob:hover span {
   color: var(--blue);
 }
 
