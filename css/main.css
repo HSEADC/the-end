@@ -1,0 +1,510 @@
+@font-face {
+  font-family: Zhirok;
+  src: url(../fonts/zhirok.ttf) format("truetype");
+  font-display: block;
+}
+
+:root {
+  --ink: #121410;
+  --paper: #f2fdfa;
+  --lime: #d6f24a;
+  --sage: #b9c9c0;
+  --mint: #b1e7b2;
+  --blue: #95c6ff;
+  --grey: #d3d8d6;
+  --muted: #4a524e;
+
+  --display: Zhirok, "Arial Black", sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+
+  --stroke: 4px;
+  --line: 2px;
+
+  /* Zhirok is heavy: below 1.25 the lines of a heading run into each other */
+  --leading: 1.25;
+
+  --text-xs: 13px;
+  --text-s: 15px;
+  --text-m: 17px;
+  --text-l: 18px;
+  --measure: 600px;
+
+  --gap-s: 8px;
+  --gap-m: 16px;
+  --gap-l: 24px;
+  --gap-xl: 40px;
+
+  /* the wordmark keeps one size on every page and screen */
+  --wordmark: 22px;
+  --logo: 36px;
+
+  /* heading sizes: page title, big title, section, list item, small */
+  --title-1: 6vw;
+  --title-2: 4vw;
+  --title-3: 3vw;
+  --title-4: 1.8vw;
+  --title-5: 1.4vw;
+
+  /* space: page edge, between sections, between blocks inside one */
+  --edge: 3vw;
+  --section: 8vw;
+  --block: 4vw;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* footnote links stop below the pinned header */
+html {
+  scroll-padding-top: calc(var(--logo) + 4 * var(--gap-m));
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: 16px/1.6 var(--mono);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: var(--leading);
+  text-transform: uppercase;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: var(--line) solid var(--lime);
+  outline-offset: var(--line);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--display);
+  line-height: var(--leading);
+}
+
+.wordmark i {
+  width: calc(var(--wordmark) * 0.6);
+  height: calc(var(--wordmark) / 4);
+  margin: 0 calc(var(--wordmark) / 5);
+  background: currentColor;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1vw 2vw;
+  border: var(--line) solid currentColor;
+  border-radius: 100vw;
+  color: var(--lime);
+  font-size: var(--text-s);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.pill:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--grey);
+  color: var(--muted);
+  font-size: var(--text-s);
+}
+
+/* article covers: lime bites into the top of the photo, three shapes so neighbours differ */
+.cover-art {
+  background: var(--lime);
+}
+
+.cover-art img,
+.cover-art .placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mask: url(../assets/cover-1.svg) 0 0 / 100% 100% no-repeat;
+}
+
+.cover-2 img,
+.cover-2 .placeholder {
+  mask-image: url(../assets/cover-2.svg);
+}
+
+.cover-3 img,
+.cover-3 .placeholder {
+  mask-image: url(../assets/cover-3.svg);
+}
+
+/* a piece that went mouldy: blurred, closed, the warning sign on top */
+.infected {
+  position: relative;
+}
+
+.infected-body {
+  display: contents;
+}
+
+.infected-body > * {
+  filter: blur(0.3vw) grayscale(1);
+  opacity: 0.4;
+  user-select: none;
+}
+
+.quarantine {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-l);
+  background: url(../assets/dish-dots.svg) center / 24vw;
+}
+
+.quarantine img {
+  width: 6vw;
+}
+
+.quarantine p {
+  max-width: 24vw;
+  padding: var(--gap-s) var(--gap-m);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-s);
+}
+
+/* png used only as a mask */
+.crop {
+  aspect-ratio: 5 / 4;
+  mask: url(../assets/colony-live.png) center / contain no-repeat;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-l);
+  padding: var(--gap-m) var(--edge);
+  background: var(--ink);
+}
+
+.light .header {
+  background: var(--paper);
+}
+
+.menu-button {
+  display: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+  color: var(--lime);
+  text-decoration: none;
+}
+
+.logo img {
+  width: var(--logo);
+  transform-origin: 50% 100%;
+}
+
+/* the cloud squashes and settles like jelly */
+.logo:hover img {
+  animation: jelly 0.7s ease-out;
+}
+
+@keyframes jelly {
+  30% {
+    scale: 1.12 0.88;
+  }
+
+  55% {
+    scale: 0.94 1.08;
+  }
+
+  80% {
+    scale: 1.03 0.97;
+  }
+}
+
+.logo .wordmark {
+  font-size: var(--wordmark);
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 2.5vw;
+  font-size: var(--text-s);
+}
+
+.header nav a:not(.pill) {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header nav a:not(.pill):hover {
+  color: var(--lime);
+}
+
+.header nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.4vw;
+}
+
+.light .header nav a:not(.pill):hover {
+  color: var(--muted);
+}
+
+.light {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.light .logo,
+.light .pill {
+  color: var(--ink);
+}
+
+.light .pill:hover {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.footer {
+  padding: var(--block) var(--edge) 0;
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.footer-end {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--gap-xl);
+  padding-bottom: var(--block);
+  border-bottom: var(--stroke) solid var(--ink);
+}
+
+.footer-end h2 {
+  font-size: var(--title-2);
+}
+
+.footer .pill {
+  color: var(--ink);
+}
+
+.footer .pill:hover {
+  background: var(--ink);
+  color: var(--lime);
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--gap-xl);
+  padding-top: var(--gap-l);
+  font-size: var(--text-s);
+}
+
+.footer-links p {
+  max-width: var(--measure);
+}
+
+.footer-links small {
+  display: block;
+  margin-top: var(--gap-m);
+  font-size: var(--text-xs);
+}
+
+.footer-links nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-s);
+}
+
+/* cuts off the bottom of END */
+.footer-logo {
+  position: relative;
+  height: 26vw;
+  margin-top: var(--block);
+  overflow: hidden;
+  font: 17vw / 0.9 var(--display);
+  white-space: nowrap;
+}
+
+.footer-logo span {
+  display: flex;
+  align-items: center;
+}
+
+/* Zhirok caps sit high, this lifts the bar to their middle */
+.footer-logo i {
+  width: 10.5vw;
+  height: 3vw;
+  margin: 0 2vw 10vw 0;
+  background: var(--ink);
+}
+
+/* a colony slowly grows over END, the way it eats the headline on Home */
+.footer-logo img {
+  position: absolute;
+  top: 0;
+  right: 2vw;
+  width: 46vw;
+  rotate: 24deg;
+  transform-origin: 30% 70%;
+  animation: grow 8s ease-in-out infinite alternate;
+}
+
+@keyframes grow {
+  from {
+    scale: 0.86;
+  }
+
+  to {
+    scale: 1.04;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --edge: 24px;
+    --section: 12vw;
+    --title-1: 8vw;
+    --title-2: 5.5vw;
+    --title-3: 4.4vw;
+    --title-4: 3.2vw;
+    --title-5: 2.6vw;
+  }
+
+  .pill {
+    padding: 2vw 3.5vw;
+  }
+
+  .footer-end {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-links > div {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --edge: 16px;
+    --section: 16vw;
+    --title-1: 9vw;
+    --title-2: 5.6vw;
+    --title-3: 5.2vw;
+    --title-4: 4.6vw;
+    --title-5: 3.8vw;
+  }
+
+  .quarantine img {
+    width: 16vw;
+  }
+
+  .quarantine p {
+    max-width: 56vw;
+  }
+
+  .menu-button {
+    display: block;
+    padding: var(--gap-s) 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--text-s);
+    text-decoration: underline;
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 1vw;
+    cursor: pointer;
+  }
+
+  /* links drop down under the header when the menu is open */
+  .header .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap-l);
+    padding: var(--gap-l) var(--edge) var(--gap-xl);
+    background: inherit;
+    border-bottom: var(--stroke) solid var(--lime);
+    font-size: var(--text-l);
+  }
+
+  .light .header .menu {
+    border-bottom-color: var(--ink);
+  }
+
+  .header.open .menu {
+    display: flex;
+  }
+
+  .pill {
+    padding: 2.5vw 5vw;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

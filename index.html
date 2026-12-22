@@ -1,371 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="stylesheets/style.css" />
-    <link rel="icon" type="images/icon" href="/src/images/icon.svg" />
-    <script src="index.js" defer></script>
-    <title>Катастрофа</title>
-  </head>
-  <body>
-    <header class="header">
-      <p class="header__ticker">
-        <span>Конец света откладывается</span>
-        <span>Последняя проверка: 11.10.2026, 14:45 МСК</span>
-        <span>89 секунд до полуночи</span>
-        <span>Медиа о глобальных страхах</span>
-      </p>
-      <div class="header__bar">
-        <a class="header__logo" href="./">катастрофа</a>
-        <div class="greenRec"></div>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-End</title>
+<meta name="description" content="Медиа о конце света и о том, что вырастет на оставленном нами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
 
-        <nav class="header__nav" aria-label="Разделы">
-          <a href="#main" class="nav__link">Главная</a>
-          <a href="#article" class="nav__link">Статья</a>
-          <a href="#about__label" class="nav__link">О медиа</a>
-          <!-- <a href="#tests" class="nav__link">Тесты</a>
-          <a href="#about" class="nav__link">О медиа</a> -->
-        </nav>
+<header class="header">
+  <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+  <nav class="menu" id="menu">
+    <a href="articles.html">Статьи</a>
+    <a href="tests.html">Тесты</a>
+    <a href="about.html">О нас</a>
+    <a class="pill" href="test.html">Пройти тест</a>
+  </nav>
+</header>
 
-        <!-- <a class="header__search" href="#search" aria-label="Поиск"
-          >[ Поиск ]</a
-        > -->
-      </div>
-    </header>
+<main>
+  <section class="hero" id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <h1 class="sr-only">Конец света ближе, чем кажется. Или нет?</h1>
+    <div class="hero-text">
+      <p>...медиа о конце света и о том, что будет после.</p>
+      <a class="pill" href="articles.html">Читать новое</a>
+    </div>
+  </section>
 
-    <!-- ________________Секция "Главная"________________ -->
-    <section class="main" id="main">
-      <div class="mainText">
-        <h1 class="mainTitle">ВСЁ, ЧЕГО МЫ БОИМСЯ, УЖЕ БЫЛО</h1>
-        <p class="mainComm">
-          А пока заполните данные <br />
-          и узнайте день вашей смерти :)
-        </p>
-      </div>
-      <div class="mainForm">
-        <div class="formField">
-          <form id="my-form">
-            <div
-              data-fs-success
-              style="display: none; color: green; margin-bottom: 15px"
-            >
-              Спасибо! Ваше сообщение успешно отправлено.
-            </div>
-
-            <div class="form_field">
-              <input
-                class="form_input"
-                type="email"
-                id="email"
-                name="email"
-                data-fs-field
-                placeholder=" "
-                required
-              />
-              <label class="form_label" for="email">Ваш e-mail*</label>
-              <span data-fs-error="email"></span>
-            </div>
-
-            <div class="form_field">
-              <input
-                class="form_input"
-                type="text"
-                id="messege"
-                name="messege"
-                data-fs-field
-                placeholder=" "
-              />
-              <label class="form_label" for="messege">Ваш комментарий</label>
-              <span data-fs-error="messege"></span>
-            </div>
-
-            <button class="form_button button" type="submit" data-fs-submit-btn>
-              Отправить
-            </button>
-          </form>
+  <section class="latest">
+    <h2>Новое</h2>
+    <div class="posts">
+      <a class="post" href="article-2.html">
+        <div class="cover-art cover-1"><img src="assets/articles/zomboid-street.jpg" alt="Кадр из Project Zomboid: ночная улица под дождём и двое заражённых"></div>
+        <div class="post-text">
+          <h3>Сосед укусил соседа<br>Во что играем?</h3>
+          <p>Пять зомби-игр: с друзьями и в одиночку.</p>
         </div>
-      </div>
-
-      <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
-      <script>
-        window.formspree =
-          window.formspree ||
-          function () {
-            ;(window.formspree.q = window.formspree.q || []).push(arguments)
-          }
-
-        formspree('initForm', {
-          formElement: '#my-form',
-          formId: 'mvkgdbna'
-        })
-      </script>
-
-      <div class="mainInteractive">
-        <p class="deathTimeText">таймер/ Индекс дня смерти</p>
-        <div class="result-wrapper">
-          <h1 class="numbers" id="numbers">XX</h1>
+      </a>
+      <a class="post" href="article.html">
+        <div class="cover-art cover-2"><img src="assets/articles/infected-stages.jpg" alt="Концепт-арт: стадии заражения из The Last of Us Part II"></div>
+        <div class="post-text">
+          <h3>Если гриб может управлять муравьём, почему не нами?</h3>
+          <p>Что мешает грибу из The Last of Us проделать с человеком то же, что с муравьём.</p>
         </div>
-        <button
-          class="form_button buttonTime"
-          id="buttonTime"
-          type="submit"
-          data-fs-submit-btn
-        >
-          Узнать день смерти
-        </button>
-      </div>
-      <img src="src/images/scream.png" alt="" class="mainImg_1" />
-      <img src="src/images/boom_1.png" alt="" class="mainImg_2" />
-      <img src="src/images/boom_2.png" alt="" class="mainImg_3" />
-    </section>
-
-    <!-- _______________Секция "О проекте"_______________ -->
-    <section class="about">
-      <p class="about__label" id="about__label">О медиа</p>
-
-      <h2 class="about__lead">
-        Исследовательское медиа о&nbsp;<mark>глобальных страхах</mark>
-        и&nbsp;их&nbsp;отражении в&nbsp;культуре
-      </h2>
-      <div class="greenRec_6"></div>
-
-      <ol class="about__parts">
-        <li class="about__part">
-          <span class="about__num">01</span>
-          <p class="about__word">угроза</p>
-          <p class="about__note">реальная или предполагаемая</p>
-        </li>
-        <li class="about__part">
-          <span class="about__num">02</span>
-          <p class="about__word">страх</p>
-          <p class="about__note">общественный</p>
-        </li>
-        <li class="about__part">
-          <span class="about__num">03</span>
-          <p class="about__word">образ</p>
-          <p class="about__note">культурный</p>
-        </li>
-      </ol>
-
-      <p class="about__outro">
-        Объект медиа — не&nbsp;буквально сам «конец света», а&nbsp;<strong
-          >отношения между угрозой, страхом и&nbsp;образом</strong
-        >
-        этой угрозы.
-      </p>
-    </section>
-
-    <!--____________ Секция "Статья"____________ -->
-    <section class="article" id="article">
-      <div class="firstScreen">
-        <div class="articleTitle">
-          <h1 class="zombie">
-            Может ли <br />
-            наступить зомби-апокалипсис?
-          </h1>
-          <p class="articleQoute">
-            Нет. Но настоящая история зомби <br />
-            намного страннее и запутаннее
-          </p>
-          <div class="greenRec_2"></div>
-          <button
-            class="form_button articleButton"
-            type="submit"
-            data-fs-submit-btn
-          >
-            <a href="#zombieTitle" class="article__link">Перейти к статье</a>
-          </button>
-        </div>
-        <img src="src/images/zombi.png" alt="" class="zombie_img" />
-        <img src="src/images/clem.png" alt="" class="clem_img" />
-        <img src="src/images/brainz.png" alt="" class="brainz" />
-        <img src="src/images/lom.png" alt="" class="lom" />
-        <p class="articleAuthors">23 Oct 2026 · @M.Reznik & @RiaRim</p>
-        <div class="greenRec_3"></div>
-      </div>
-      <div class="articleMain">
-        <p class="chapter">01 / Главный материал</p>
-      </div>
-      <div class="articleText">
-        <p class="zombieTitle" id="zombieTitle">
-          Может ли <br />
-          наступить зомби-апокалипсис? <br />
-          (Наведись, чтобы понять тип статьи)
-        </p>
-      </div>
-      <div class="articleDescription">
-        <div class="factFearCulture">
-          <div class="fact">
-            <p class="factText">Факт</p>
-          </div>
-          <div class="fear">
-            <p class="fearText">Страх</p>
-          </div>
-          <div class="culture">
-            <p class="cultureText">Культура</p>
+      </a>
+      <div class="post infected">
+        <div class="infected-body" aria-hidden="true">
+          <div class="cover-art cover-3"><div class="placeholder">Фото</div></div>
+          <div class="post-text">
+            <h3>Как распознать ложь</h3>
+            <p>Слухи во время кризиса: откуда берутся и кто пускает их первым.</p>
           </div>
         </div>
-        <h1 class="titleGaiti">Родом с Гаити</h1>
-        <div class="greenRec_4"></div>
-        <p class="gaiti">
-          Первые зомби не ели мозги — они были рабами. По поверьям вуду,
-          колдун-бокор мог поднять человека из могилы и лишить его воли, чтобы
-          тот работал на плантации. Для потомков невольников это был худший
-          кошмар: остаться рабом даже после смерти. <br />
-          <br />
-          В 1962 году на Гаити похоронили Клервиуса Нарцисса, а в 1980-м он
-          подошёл к сестре на рынке. По его словам, его отравили, выкопали и
-          почти 20 лет держали на плантации. Этноботаник Уэйд Дэвис предположил,
-          что в «порошке зомби» был тетродотоксин — яд рыбы фугу, от которого
-          человек кажется мёртвым. Гипотеза спорная, но история стала легендой.
-        </p>
-      </div>
-      <img src="src/images/gaiti.png" alt="" class="gaitiImg" />
-      <img src="src/images/gaitiGreen.png" alt="" class="gaitiGreenImg" />
-      <div class="articleMain_2">
-        <p class="chapter_2">02 / Дополнительный материал</p>
-      </div>
-      <div class="articleDescription_2">
-        <h1 class="titleGaiti_2">Зачем зомби учёным?</h1>
-        <div class="greenRec_5"></div>
-        <p class="gaiti_2">
-          В 2011 году американский CDC опубликовал пост «Готовность 101: зомби
-          апокалипсис»(Preparedness 101: Zombie Apocalypse) с советом держать
-          дома запас воды, еды и лекарств. Его прочли больше 3 миллионов раз, и
-          сервер агентства упал (подробнее). <br />
-          <br />
-          А физики из Корнелла в 2015 году смоделировали зомби-эпидемию в США и
-          выяснили, что безопаснее всего в северных Скалистых горах, где мало
-          людей (подробнее). Такие модели работают так же, как расчёты гриппа
-          или COVID-19.
-        </p>
-      </div>
-      <img src="src/images/zombie_1.png" alt="" class="zombie_1" />
-      <img src="src/images/zombie_2.png" alt="" class="zombie_2" />
-      <img src="src/images/zombieGreen_1.png" alt="" class="zombieGreen_1" />
-      <img src="src/images/zombieGreen_2.png" alt="" class="zombieGreen_2" />
-      <img src="src/images/scince.png" alt="" class="scince" />
-    </section>
-
-    <!-- ________________Секция "О нас"________________  -->
-    <section class="aboutUs">
-      <main id="main-panel" class="panel active">
-        <h1 class="panel__title" id="panel__title">Выжившие :</h1>
-        <ul class="authors">
-          <li class="author">
-            <img
-              class="author__photo"
-              src="src/images/portrait-riarim.png"
-              width="281"
-              height="361"
-              alt="Пиксельный портрет RiaRim"
-            />
-            <a class="button" href="#id-cardRia">Узнать об авторе</a>
-          </li>
-          <li class="author">
-            <img
-              class="author__photo"
-              src="src/images/portrait-reznik.png"
-              width="281"
-              height="361"
-              alt="Пиксельный портрет M.Reznik"
-            />
-            <a class="button" href="#id-cardReznik">Узнать об авторе</a>
-          </li>
-        </ul>
-      </main>
-
-      <main id="id-cardRia" class="panel panel--card">
-        <div class="id-card">
-          <h1 class="visually-hidden">RiaRim</h1>
-          <img
-            class="id-card__image tilt"
-            src="src/images/card-riarim.png"
-            width="1002"
-            height="585"
-            alt="..."
-          />
-          <div class="id-card__actions">
-            <a class="button" href="#main-panel">Назад к авторам</a>
-            <a class="button" href="#id-cardReznik">Перейти к другому автору</a>
-          </div>
-        </div>
-      </main>
-
-      <main id="id-cardReznik" class="panel panel--card">
-        <div class="id-card">
-          <h1 class="visually-hidden">M.Reznik</h1>
-          <img
-            class="id-card__image tilt"
-            src="src/images/card-reznik.png"
-            width="1002"
-            height="585"
-            alt="..."
-          />
-          <div class="id-card__actions">
-            <a class="button" href="#main-panel">Назад к авторам</a>
-            <a class="button" href="#id-cardRia">Перейти к другому автору</a>
-          </div>
-        </div>
-      </main>
-    </section>
-
-    <!-- ________________Футер________________  -->
-
-    <footer class="footer">
-      <div class="footer__logo">
-        <p class="footer__logo">катастрофа</p>
-        <div class="greenRec_7"></div>
-      </div>
-
-      <div class="footer__top">
-        <nav class="footer__nav" aria-label="Разделы">
-          <p class="footer__label">Разделы</p>
-          <ul class="topics">
-            <li>
-              <a href="#main" aria-current="page">Главная</a>
-            </li>
-            <li><a href="#article">Статья</a></li>
-            <li><a href="#about__label">О медиа</a></li>
-            <li>
-              <a href="./styleguide/styleguide.html"
-                >Стайлгайд</a
-              >
-            </li>
-          </ul>
-        </nav>
-
-        <div class="footer__contacts">
-          <p class="footer__label">Контакты</p>
-          <ul>
-            <li>
-              <a href="mailto:crusted.magnet-4w@icloud.com"
-                >crusted.magnet-4w@icloud.com</a
-              >
-            </li>
-            <li>
-              <a href="https://t.me/margoIII" target="_blank" rel="noopener">
-                Telegram ↗
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://t-j.ru/user6502851/#article"
-                target="_blank"
-                rel="noopener"
-              >
-                T-Journal ↗
-              </a>
-            </li>
-          </ul>
+        <div class="quarantine">
+          <img src="assets/sign-mold.svg" alt="">
+          <p><b>Карантин.</b> Здесь завелась плесень, материал закрыт до очистки.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="footer__bottom">
-        <small class="footer__copyright">© 2026 Катастрофа</small>
-        <a class="footer__up" href="#">Наверх ↑</a>
-      </div>
-    </footer>
-  </body>
+  <section class="tests-promo">
+    <div>
+      <h2>Ты ещё дышишь?</h2>
+      <p>Мятные тесты проверяют, что ты знаешь о конце света. Голубые — кем ты станешь, когда он наступит.</p>
+      <a class="pill" href="tests.html">Все тесты</a>
+    </div>
+    <div class="blobs">
+      <a class="blob blob-blue" href="test.html">
+        <img src="assets/colony-blue.png" alt="">
+        <span>Кто ты после конца света?</span>
+      </a>
+      <a class="blob blob-mint" href="test.html">
+        <img src="assets/colony-mint.png" alt="">
+        <span>Бункер или миф?</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-end">
+    <h2>Вы дошли до конца</h2>
+    <a class="pill" href="#">Наверх</a>
+  </div>
+  <div class="footer-links">
+    <div>
+      <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
+      <small>© 2026 Post-End. Университетский медиапроект о конце света.</small>
+    </div>
+    <nav aria-label="Разделы">
+      <a href="articles.html">Статьи</a>
+      <a href="tests.html">Тесты</a>
+      <a href="about.html">О нас</a>
+    </nav>
+    <nav aria-label="Проект">
+      <a href="test.html">Пройти тест</a>
+      <a href="styleguide.html">Стайлгайд</a>
+    </nav>
+  </div>
+  <div class="footer-logo" aria-hidden="true">
+    <span>POST</span>
+    <span><i></i>END</span>
+    <img src="assets/colony-live.png" alt="">
+  </div>
+</footer>
+
+<script src="js/menu.js"></script>
+<script src="js/hero.js"></script>
+</body>
 </html>

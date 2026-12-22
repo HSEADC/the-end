@@ -1,0 +1,244 @@
+.article-head {
+  padding: var(--block) var(--edge) 0;
+}
+
+.article-head h1 {
+  font-size: var(--title-2);
+}
+
+.dek {
+  max-width: 60vw;
+  margin: 3vw 0;
+  font-size: 1.4vw;
+  line-height: 1.5;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3vw;
+  margin: 0;
+  padding-top: var(--gap-m);
+  border-top: var(--line) solid var(--ink);
+  font-size: var(--text-s);
+}
+
+.meta dt {
+  font-weight: 500;
+}
+
+.meta dd {
+  margin: 0;
+}
+
+figure {
+  margin: 0;
+}
+
+figure img {
+  height: auto;
+}
+
+figcaption {
+  max-width: var(--measure);
+  margin-top: var(--gap-s);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+figcaption span {
+  display: block;
+  color: var(--muted);
+}
+
+.finding figcaption span {
+  color: var(--sage);
+}
+
+sup a {
+  padding: 0 0.2vw;
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+
+sup a:hover {
+  background: var(--lime);
+}
+
+.lead {
+  padding: var(--block) var(--edge) var(--section);
+}
+
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 3vw;
+  padding: 0 var(--edge) var(--section);
+}
+
+.band-side {
+  display: flex;
+  flex-direction: column;
+  gap: 3vw;
+}
+
+.band h2 {
+  font-size: var(--title-4);
+}
+
+/* game name sits above the quote in the heading, in the text face */
+.game {
+  display: block;
+  margin-bottom: var(--gap-s);
+  font: 500 var(--text-s) / 1.5 var(--mono);
+  text-transform: none;
+}
+
+/* covers come in 2:3 and 3:4, one frame keeps the column even */
+.cover {
+  width: 24vw;
+}
+
+.cover img,
+.cover .placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+}
+
+.band-end .band-text {
+  grid-column: 2;
+}
+
+.band-text {
+  max-width: var(--measure);
+  font-size: var(--text-l);
+  line-height: 1.65;
+}
+
+.band-text > * + * {
+  margin-top: var(--gap-l);
+}
+
+.band-text figure {
+  margin: var(--gap-xl) 0;
+}
+
+/* the micrograph has a black background, on ink it has no edges */
+.finding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 3vw;
+  margin-bottom: var(--section);
+  padding: var(--section) var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.finding p {
+  max-width: 80vw;
+  color: var(--lime);
+  font: var(--title-2) / var(--leading) var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sources {
+  margin: 0 var(--edge) var(--section);
+  padding: 2.5vw;
+  border: var(--stroke) solid var(--ink);
+}
+
+.sources h2 {
+  margin-bottom: 2.5vw;
+  font-size: var(--title-3);
+}
+
+.sources-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 4vw;
+  font-size: var(--text-s);
+}
+
+.sources h3 {
+  margin-bottom: var(--gap-m);
+  font-size: var(--title-5);
+}
+
+.sources ol,
+.sources ul {
+  margin: 0;
+  padding-left: 1.5vw;
+}
+
+.sources li + li {
+  margin-top: var(--gap-m);
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+
+  .dek {
+    max-width: none;
+    font-size: 2.6vw;
+  }
+
+  .band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .band-side figure {
+    max-width: 60vw;
+  }
+
+  .band-end .band-text {
+    grid-column: auto;
+  }
+
+  .cover {
+    width: 50vw;
+  }
+
+  .finding p {
+    max-width: none;
+  }
+
+  .sources {
+    padding: var(--gap-l);
+  }
+
+  .sources-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sources ol,
+  .sources ul {
+    padding-left: var(--gap-m);
+  }
+}
+
+@media (max-width: 600px) {
+
+  .dek {
+    font-size: var(--text-m);
+  }
+
+  .meta {
+    grid-template-columns: 1fr;
+  }
+
+  .band-side figure {
+    max-width: none;
+  }
+
+  .cover {
+    width: 70vw;
+  }
+
+}
