@@ -3,351 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Стайлгайд | Post-End</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<title>Стайлгайд | Пост-энд</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/main.css">
 <link rel="stylesheet" href="css/styleguide.css">
 </head>
 <body class="light">
 
-<header class="header">
-  <a class="logo" href="index.html"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></a>
-  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
-  <nav class="menu" id="menu">
-    <a href="articles.html">Статьи</a>
-    <a href="tests.html">Тесты</a>
-    <a href="about.html">О нас</a>
-    <a class="pill" href="test.html">Пройти тест</a>
+<div class="app">
+<aside class="toc" aria-label="Разделы стайлгайда">
+  <a class="logo" href="index.html" aria-label="Пост-энд, на главную"><img src="assets/logo.png" alt=""></a>
+  <p>...правила для всего, что растёт на сайте.</p>
+  <nav>
+    <a href="#start">Начало</a>
+    <a href="#about">О медиа</a>
+    <a href="#idea">Идея</a>
+    <a href="#logo">Логотип</a>
+    <a href="#color">Цвет</a>
+    <a href="#type">Шрифты</a>
+    <a href="#mold">Плесень</a>
+    <a href="#images">Фото</a>
+    <a href="#layout">Сетка</a>
+    <a href="#components">Компоненты</a>
+    <a href="#motion">Движение</a>
+    <a href="#voice">Тон</a>
   </nav>
-</header>
+  <div class="reading"><canvas id="grow" aria-hidden="true"></canvas><small>...эта колония растёт, пока вы читаете.</small></div>
+</aside>
 
 <main>
-  <section class="sg-cover">
+  <section class="cover" id="start">
+    <canvas id="plant" aria-hidden="true"></canvas>
+    <img class="cover-colony" src="assets/colony-live.png" alt="">
+    <div class="cover-bar"><a class="logo" href="index.html"><span class="wordmark">ПОСТ<i></i>ЭНД</span></a><span>...нажмите где угодно, чтобы посадить колонию</span></div>
     <h1>Стайл<br><span>гайд</span></h1>
-    <div class="sg-lead">
-      <p>Как выглядит, двигается и говорит Post-End. Правила для каждой страницы, статьи и теста, чтобы всё на сайте росло из одного корня.</p>
-      <dl>
-        <div><dt>Заголовки</dt><dd>Zhirok, только прописные</dd></div>
-        <div><dt>Текст</dt><dd>Geist Mono</dd></div>
-        <div><dt>Цвета</dt><dd>Шесть основных и два служебных</dd></div>
-      </dl>
+    <div class="cover-lead">
+      <p>После конца останемся не мы, а то, что вырастет на оставленном нами. Здесь описано, как Пост-энд выглядит, двигается и говорит, чтобы каждая страница, статья и тест росли из одной культуры.</p>
+      <div class="cover-facts">
+        <div><b>Zhirok</b>Заголовки, только прописные</div>
+        <div><b>Geist Mono</b>Всё остальное</div>
+        <div><b>Шесть цветов</b>
+          <span class="dots">
+            <button type="button" data-hex="#121410" style="--c: var(--ink)" aria-label="Ink #121410"></button>
+            <button type="button" data-hex="#F2FDFA" style="--c: var(--paper)" aria-label="Paper #F2FDFA"></button>
+            <button type="button" data-hex="#D6F24A" style="--c: var(--lime)" aria-label="Lime #D6F24A"></button>
+            <button type="button" data-hex="#B9C9C0" style="--c: var(--sage)" aria-label="Sage #B9C9C0"></button>
+            <button type="button" data-hex="#B1E7B2" style="--c: var(--mint)" aria-label="Mint #B1E7B2"></button>
+            <button type="button" data-hex="#95C6FF" style="--c: var(--blue)" aria-label="Blue #95C6FF"></button>
+          </span>
+          <span class="copied" aria-live="polite">Нажмите, чтобы скопировать код</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <div class="sg">
-    <nav class="sg-toc" aria-label="Разделы стайлгайда">
-      <a href="#about">О медиа</a>
-      <a href="#idea">Идея</a>
-      <a href="#logo">Логотип</a>
-      <a href="#color">Цвет</a>
-      <a href="#type">Типографика</a>
-      <a href="#space">Сетка и отступы</a>
-      <a href="#components">Компоненты</a>
-      <a href="#images">Изображения</a>
-      <a href="#signs">Знаки</a>
-      <a href="#motion">Движение</a>
-      <a href="#voice">Тон</a>
-      <a href="#access">Доступность</a>
-    </nav>
-
-    <div class="sg-chapters">
-      <section class="chapter" id="about">
-        <header>
-          <h2>О медиа</h2>
-          <p>Post-End — университетский медиапроект о конце света и о том, что вырастет после него.</p>
-        </header>
-        <div class="sg-facts">
-          <div><h3>Название</h3><p>Не сам конец, а время после него. В логотипе дефис нарисован, а не набран.</p></div>
-          <div><h3>Что публикуем</h3><p>Статьи от 400 слов, тесты на знания и на характер, визуальные посты для соцсетей.</p></div>
-          <div><h3>Для кого</h3><p>Для тех, кому интересно, а не страшно, и кто хочет смотреть на катастрофы спокойно.</p></div>
-          <div><h3>Где</h3><p>Сайт на русском, в первую очередь для десктопа. Посты в соцсетях подчиняются тем же правилам.</p></div>
-        </div>
-      </section>
-
-      <section class="chapter" id="idea">
-        <header>
-          <h2>Идея</h2>
-          <p>Наш символ — плесень. Ей не нужны люди: она растёт на том, что мы оставили, и превращает остатки одного мира в начало следующего.</p>
-        </header>
-        <div class="sg-three">
-          <figure><img src="assets/colony-live.png" alt="Живая лаймовая колония"><figcaption><b>Растёт из точки.</b> Формы не появляются целиком. Даже в статике видно, откуда колония начала расти.</figcaption></figure>
-          <figure><img src="assets/colony-trace.png" alt="Та же колония, только контур и споры"><figcaption><b>Оставляет след.</b> Живая колония залита цветом, мёртвая — только контур и споры. Форма одна и та же.</figcaption></figure>
-          <figure><img src="assets/colony-mint.png" alt="Мятная колония"><figcaption><b>Питается культурой.</b> Слова, фото и страницы — поверхность, на которой она растёт. Колония может съесть заголовок.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="chapter" id="logo">
-        <header>
-          <h2>Логотип</h2>
-          <p>Лаймовый ядерный гриб, поросший спорами, и надпись POST-END. Конец и первое, что на нём выросло.</p>
-        </header>
-        <div class="sg-tiles">
-          <figure class="tile tile-ink"><div class="logo"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></div><figcaption>На Ink надпись лаймовая</figcaption></figure>
-          <figure class="tile tile-paper"><div class="logo"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></div><figcaption>На Paper надпись цвета Ink</figcaption></figure>
-          <figure class="tile tile-lime"><div class="logo"><img src="assets/logo.png" alt=""><span class="wordmark">POST<i></i>END</span></div><figcaption>На Lime надпись цвета Ink</figcaption></figure>
-        </div>
-        <div class="sg-rules">
-          <div>
-            <h3>Охранное поле</h3>
-            <p>Со всех сторон — четверть высоты облака. В этом поле нет ни текста, ни фото.</p>
-          </div>
-          <div>
-            <h3>Размер</h3>
-            <p>В шапке облако 36 px, надпись 22 px — на всех страницах и экранах одинаково. Отдельно облако не меньше 24 px.</p>
-          </div>
-          <div>
-            <h3>Нельзя</h3>
-            <p>Растягивать, перекрашивать облако, набирать дефис с клавиатуры, ставить логотип на фото.</p>
-          </div>
-        </div>
-        <div class="sg-favicon">
-          <img src="assets/sign-radiation.png" alt="Знак радиации, поросший спорами">
-          <div>
-            <h3>Знак для вкладки</h3>
-            <p>Знак радиации в лаймовом круге со спорами. Он заменяет логотип там, где тот не читается: иконка вкладки, ярлык на телефоне, аватар в соцсетях.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter" id="color">
-        <header>
-          <h2>Цвет</h2>
-          <p>Ink и Paper несут чтение, Lime — живое. Нажмите на цвет, чтобы скопировать код.</p>
-        </header>
-        <div class="sg-swatches">
-          <button type="button" class="swatch" data-hex="#121410" style="--c: var(--ink)"><b>Ink</b><span>#121410</span><small>Тёмные экраны, текст, все обводки</small></button>
-          <button type="button" class="swatch" data-hex="#F2FDFA" style="--c: var(--paper)"><b>Paper</b><span>#F2FDFA</span><small>Светлые экраны и длинное чтение</small></button>
-          <button type="button" class="swatch" data-hex="#D6F24A" style="--c: var(--lime)"><b>Lime</b><span>#D6F24A</span><small>Живая плесень: крупный текст на Ink и одна кнопка на экран</small></button>
-          <button type="button" class="swatch" data-hex="#B9C9C0" style="--c: var(--sage)"><b>Sage</b><span>#B9C9C0</span><small>Тихая подложка, сцена для колоний</small></button>
-          <button type="button" class="swatch" data-hex="#B1E7B2" style="--c: var(--mint)"><b>Mint</b><span>#B1E7B2</span><small>Тесты на знания</small></button>
-          <button type="button" class="swatch" data-hex="#95C6FF" style="--c: var(--blue)"><b>Blue</b><span>#95C6FF</span><small>Тесты на характер</small></button>
-          <button type="button" class="swatch" data-hex="#D3D8D6" style="--c: var(--grey)"><b>Grey</b><span>#D3D8D6</span><small>Заглушки для фото</small></button>
-          <button type="button" class="swatch" data-hex="#4A524E" style="--c: var(--muted)"><b>Muted</b><span>#4A524E</span><small>Подписи и источники на светлом</small></button>
-        </div>
-        <p class="sg-copied" id="copied" aria-live="polite"></p>
-        <div class="sg-rules">
-          <div>
-            <div class="sg-share" aria-hidden="true"><i style="flex: 40; background: var(--paper)"></i><i style="flex: 28; background: var(--ink)"></i><i style="flex: 12; background: var(--sage)"></i><i style="flex: 10; background: var(--lime)"></i><i style="flex: 5; background: var(--mint)"></i><i style="flex: 5; background: var(--blue)"></i></div>
-            <h3>Пропорции</h3>
-            <p>Примерная доля каждого цвета на странице. Основную работу делают Paper и Ink.</p>
-          </div>
-          <div>
-            <div class="sg-pairs">
-              <span style="background: var(--paper); color: var(--ink)">Ink на Paper</span>
-              <span style="background: var(--ink); color: var(--lime)">Lime на Ink</span>
-              <span style="background: var(--sage); color: var(--ink)">Ink на Sage</span>
-              <span class="bad" style="background: var(--paper); color: var(--lime)">Lime на Paper</span>
-            </div>
-            <h3>Сочетания</h3>
-            <p>Ink — на любом светлом цвете, Paper и Lime — на Ink. Lime на Paper не читается, его не используем.</p>
-          </div>
-          <div>
-            <div class="sg-alternate" aria-hidden="true"><i class="dark"></i><i></i><i class="dark"></i><i></i></div>
-            <h3>Чередование</h3>
-            <p>Тёмные и светлые экраны сменяют друг друга. Длинный текст всегда на светлом.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter" id="type">
-        <header>
-          <h2>Типографика</h2>
-          <p>Zhirok для заголовков, Geist Mono для всего остального.</p>
-        </header>
-        <div class="sg-specimens">
-          <div class="specimen specimen-display">
-            <p class="specimen-big">Жирок</p>
-            <p class="specimen-set">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 ? ! , :</p>
-            <p class="specimen-missing"><span>.</span><span>-</span><span>—</span><span>«</span><span>»</span><span>"</span></p>
-            <p>В шрифте нет точки, дефиса, тире и кавычек. Вторую фразу заголовка переносим на новую строку, а кавычки и тире оставляем тексту.</p>
-          </div>
-          <div class="specimen">
-            <p class="specimen-mono">Geist Mono</p>
-            <p class="specimen-set mono">Конец света ближе, чем кажется. Или нет? — «Разбудите, когда всё закончится».</p>
-            <p>Моноширинный, с кириллицей. Весь основной текст, подписи, кнопки и навигация. Ширина строки — до 600 px.</p>
-          </div>
-        </div>
-        <div class="sg-scale">
-          <p class="sg-scale-note">Размер на десктопе · до 900 px · до 600 px. На планшете и телефоне заголовки меняются так, чтобы самое длинное слово помещалось в строку.</p>
-          <div class="sg-scale-row"><p class="t1">Статьи</p><p>6vw · 8vw · 9vw<br><span>Названия страниц</span></p></div>
-          <div class="sg-scale-row"><p class="t2">Авторы</p><p>4vw · 5.5vw · 5.6vw<br><span>Заголовок статьи, итог теста</span></p></div>
-          <div class="sg-scale-row"><p class="t3">Источники</p><p>3vw · 4.4vw · 5.2vw<br><span>Разделы страницы, вопрос теста</span></p></div>
-          <div class="sg-scale-row"><p class="t4">Хлеб на столе</p><p>1.8vw · 3.2vw · 4.6vw<br><span>Списки, подзаголовки статьи</span></p></div>
-          <div class="sg-scale-row"><p class="t5">Изображения</p><p>1.4vw · 2.6vw · 3.8vw<br><span>Мелкие заголовки</span></p></div>
-        </div>
-        <div class="sg-rules">
-          <div><h3>Интерлиньяж</h3><p>У всех заголовков 1.25. При меньшем значении строки Zhirok слипаются.</p></div>
-          <div><h3>Текст</h3><p>13, 15, 17 и 18 px. Основной текст статьи — 17 px, подписи — 13 px.</p></div>
-          <div><h3>Регистр</h3><p>Заголовки только прописными, текст — как в предложении. Прописные для подписей не используем.</p></div>
-        </div>
-      </section>
-
-      <section class="chapter" id="space">
-        <header>
-          <h2>Сетка и отступы</h2>
-          <p>Три отступа на всё: край страницы, расстояние между секциями и между блоками внутри секции.</p>
-        </header>
-        <div class="sg-spacing">
-          <div><i style="width: var(--edge)"></i><b>Край</b><span>3vw · 24 px · 16 px</span></div>
-          <div><i style="width: var(--block)"></i><b>Блок</b><span>4vw на всех экранах</span></div>
-          <div><i style="width: var(--section)"></i><b>Секция</b><span>8vw · 12vw · 16vw</span></div>
-        </div>
-        <div class="sg-rules">
-          <div><h3>Контрольные точки</h3><p>1200, 900 и 600 px. На 600 px навигация уходит в меню.</p></div>
-          <div><h3>Мелкие зазоры</h3><p>8, 16, 24 и 40 px — внутри компонентов: между кнопками, строками меню, подписью и фото.</p></div>
-          <div><h3>Обводка</h3><p>4 px у фигур и разделителей, 2 px у кнопок и тонких линий.</p></div>
-        </div>
-      </section>
-
-      <section class="chapter" id="components">
-        <header>
-          <h2>Компоненты</h2>
-          <p>Всё ниже собрано из тех же классов, что и сайт.</p>
-        </header>
-        <div class="sg-components">
-          <div class="sg-demo">
-            <div class="sg-row"><a class="pill" href="#components">Пройти тест</a><a class="pill sg-hover" href="#components">При наведении</a></div>
-            <h3>Кнопка на светлом</h3>
-            <p>Капсула с обводкой 2 px. При наведении заливается.</p>
-          </div>
-          <div class="sg-demo sg-dark">
-            <div class="sg-row"><a class="pill" href="#components">Читать статью</a></div>
-            <h3>Кнопка на тёмном</h3>
-            <p>Лаймовая — единственная на экране. Остальные кнопки рядом — цвета Paper.</p>
-          </div>
-          <div class="sg-demo">
-            <div class="sg-row sg-nav"><a href="#components" aria-current="page">Статьи</a><a href="#components">Тесты</a><a href="#components">О нас</a></div>
-            <h3>Навигация</h3>
-            <p>Текущая страница подчёркнута. При наведении подчёркивания нет, меняется только цвет.</p>
-          </div>
-          <div class="sg-demo">
-            <div class="sg-tests"><p><i class="mint"></i>Бункер или миф?</p><p><i class="blue"></i>Кто ты после конца света?</p></div>
-            <h3>Метка теста</h3>
-            <p>Мятная точка — тест на знания, голубая — на характер.</p>
-          </div>
-          <div class="sg-demo sg-wide">
-            <div class="infected sg-infected">
-              <div class="infected-body" aria-hidden="true"><p class="t4">Хлеб на столе</p><p>Неделя из жизни буханки в эвакуированной квартире.</p></div>
-              <div class="quarantine"><img src="assets/sign-mold.svg" alt=""><p><b>Карантин.</b> Здесь завелась плесень, материал закрыт до очистки.</p></div>
-            </div>
-            <h3>Карантин</h3>
-            <p>Для закрытых и неготовых материалов: размытие, споры и знак плесени. Карточка не нажимается.</p>
-          </div>
-          <div class="sg-demo">
-            <div class="placeholder sg-placeholder">Фото</div>
-            <h3>Заглушка</h3>
-            <p>Серый блок с подписью «Фото», пока нет настоящего снимка.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter" id="images">
-        <header>
-          <h2>Изображения</h2>
-          <p>Фото не ставим простым прямоугольником: плесень либо надкусывает его, либо вырезает по своей форме.</p>
-        </header>
-        <div class="sg-three">
-          <figure><div class="cover-art cover-1"><img src="assets/articles/zomboid-street.jpg" alt="Пример обложки: кадр из Project Zomboid"></div><figcaption><b>Обложка статьи.</b> Лайм откусывает верх фото тремя формами. Соседние карточки получают разные.</figcaption></figure>
-          <figure><img class="crop" src="assets/articles/l4d-cover.jpg" alt="Пример фото в форме колонии"><figcaption><b>Колония.</b> Фото вырезано по форме живой колонии — для промо и страницы «О нас».</figcaption></figure>
-          <figure><div class="sg-frame"><img src="assets/articles/typing-cover.jpg" alt="Пример обложки игры в рамке 3:4"></div><figcaption><b>Внутри статьи.</b> Фото в реальном размере, без увеличения. Обложки игр — в общей рамке 3:4.</figcaption></figure>
-        </div>
-        <div class="sg-rules">
-          <div><h3>Подпись</h3><p>Под каждым фото — что на нём и источник: «Кадр: Rocketcat Games».</p></div>
-          <div><h3>Источник</h3><p>Каждое изображение повторяем в списке источников в конце статьи, со ссылкой.</p></div>
-          <div><h3>Описание</h3><p>У каждого фото есть alt: что изображено, одной фразой.</p></div>
-        </div>
-      </section>
-
-      <section class="chapter" id="signs">
-        <header>
-          <h2>Знаки</h2>
-          <p>Предупреждающие знаки в стиле дорожных: лаймовая заливка, обводка Ink, белое поле и споры.</p>
-        </header>
-        <div class="sg-signs">
-          <figure><img src="assets/sign-mold.svg" alt="Знак: треугольник с колонией плесени"><figcaption><b>Плесень.</b> Закрытые материалы и карантин.</figcaption></figure>
-          <figure><img src="assets/sign-radiation.png" alt="Знак радиации со спорами"><figcaption><b>Радиация.</b> Иконка вкладки и аватар.</figcaption></figure>
-        </div>
-      </section>
-
-      <section class="chapter" id="motion">
-        <header>
-          <h2>Движение</h2>
-          <p>Всё движется как живое: растёт, пружинит, оседает. Анимация отвечает на действие или идёт медленно и одна.</p>
-        </header>
-        <dl class="sg-motion">
-          <div><dt>Заголовок на главной</dt><dd>Колония медленно съедает надпись, споры разлетаются от курсора и возвращаются.</dd></div>
-          <div><dt>Логотип</dt><dd>При наведении облако сжимается и оседает, как желе. 0.7 с.</dd></div>
-          <div><dt>Колонии тестов</dt><dd>Висят на нитях, тянутся за курсором и пружиной возвращаются на место.</dd></div>
-          <div><dt>Чашка Петри</dt><dd>Колонии плавают, отскакивают от стенок и друг от друга, их можно бросить.</dd></div>
-          <div><dt>Подвал</dt><dd>Колония за 8 с нарастает на надпись POST-END и отступает.</dd></div>
-          <div><dt>Без движения</dt><dd>Если в системе включено «Уменьшить движение», вся анимация отключается.</dd></div>
-        </dl>
-      </section>
-
-      <section class="chapter" id="voice">
-        <header>
-          <h2>Тон</h2>
-          <p>Говорим с читателем на «ты», коротко и по делу. Шутим, но не пугаем и не пафосничаем.</p>
-        </header>
-        <div class="sg-voice">
-          <div class="no"><b>Не так</b><p>Неторопливые садовники брошенных городов.</p></div>
-          <div class="yes"><b>Так</b><p>Лишайник и мох в брошенных городах: кто приходит первым.</p></div>
-          <div class="no"><b>Не так</b><p>Каждая страница здесь — поверхность.</p></div>
-          <div class="yes"><b>Так</b><p>Наш символ — плесень.</p></div>
-        </div>
-        <div class="sg-rules">
-          <div><h3>Конкретно</h3><p>Вместо образа — факт или действие. Каждое утверждение статьи подкреплено источником.</p></div>
-          <div><h3>Многоточие</h3><p>Только в фирменных фразах: на главной, в подвале, в названии теста. В остальных подписях его нет.</p></div>
-          <div><h3>Кнопки</h3><p>Глагол и что произойдёт: «Пройти тест», «Читать статью», а не «Далее».</p></div>
-        </div>
-      </section>
-
-      <section class="chapter" id="access">
-        <header>
-          <h2>Доступность</h2>
-          <p>Сайт читается без мыши, без анимации и с экранным диктором.</p>
-        </header>
-        <div class="sg-rules">
-          <div><h3>Контраст</h3><p>Не ниже 4.5 : 1 для текста. Самая слабая пара на сайте — Muted на Sage, 4.7 : 1.</p></div>
-          <div><h3>Клавиатура</h3><p>Все ссылки и кнопки доступны с клавиатуры, фокус всегда виден.</p></div>
-          <div><h3>Холсты</h3><p>У анимированных заголовков есть текстовая копия для диктора, у колоний — подпись.</p></div>
-        </div>
-      </section>
+  <section class="chapter" id="about">
+    <header>
+      <h2>О медиа</h2>
+      <p>Пост-энд — университетский медиапроект о конце света и о том, что вырастет после него.</p>
+    </header>
+    <div class="columns">
+      <div><h3>Название</h3><p>Не сам конец, а время после него. В логотипе дефис нарисован, а не набран.</p></div>
+      <div><h3>Что публикуем</h3><p>Статьи от 400 слов, тесты на знания и на характер, визуальные посты для соцсетей.</p></div>
+      <div><h3>Для кого</h3><p>Для тех, кому интересно, а не страшно, и кто хочет смотреть на катастрофы спокойно.</p></div>
+      <div><h3>Где</h3><p>Сайт на русском, в первую очередь для десктопа. Посты в соцсетях подчиняются тем же правилам.</p></div>
     </div>
-  </div>
+  </section>
+
+  <section class="chapter" id="idea">
+    <header>
+      <h2>Идея</h2>
+      <p>Наш символ — плесень. Ей не нужны люди: она растёт на том, что мы оставили, и превращает остатки одного мира в начало следующего.</p>
+    </header>
+    <div class="columns three">
+      <figure><img src="assets/colony-live.png" alt="Живая лаймовая колония"><figcaption><h3>Растёт из точки</h3>Формы не появляются целиком. Даже в статике видно, откуда колония начала расти.</figcaption></figure>
+      <figure><img src="assets/colony-trace.png" alt="Та же колония, только контур и споры"><figcaption><h3>Оставляет след</h3>Живая колония залита цветом, мёртвая — только контур и споры. Форма одна и та же.</figcaption></figure>
+      <figure><img src="assets/colony-mint.png" alt="Мятная колония"><figcaption><h3>Питается культурой</h3>Слова, фото и страницы — поверхность, на которой она растёт. Колония может съесть заголовок.</figcaption></figure>
+    </div>
+    <div class="quote"><p>Конец света ближе, чем кажется<br>Или нет?</p><span>...вопрос, на который по-своему отвечает каждый наш материал.</span></div>
+  </section>
+
+  <section class="chapter" id="logo">
+    <header>
+      <h2>Лого<br>тип</h2>
+      <p>Лаймовый ядерный гриб, поросший спорами, и надпись ПОСТ-ЭНД. Конец и первое, что на нём выросло.</p>
+    </header>
+    <div class="tiles">
+      <figure class="tile tile-ink"><span class="logo"><img src="assets/logo.png" alt=""><span class="wordmark">ПОСТ<i></i>ЭНД</span></span><figcaption>На Ink надпись лаймовая</figcaption></figure>
+      <figure class="tile tile-paper"><span class="logo"><img src="assets/logo.png" alt=""><span class="wordmark">ПОСТ<i></i>ЭНД</span></span><figcaption>На Paper — цвета Ink</figcaption></figure>
+      <figure class="tile tile-lime"><span class="logo"><img src="assets/logo.png" alt=""><span class="wordmark">ПОСТ<i></i>ЭНД</span></span><figcaption>На Lime — цвета Ink</figcaption></figure>
+    </div>
+    <div class="columns three rules">
+      <div><h3>Охранное поле</h3><p>Со всех сторон — четверть высоты облака. В этом поле нет ни текста, ни фото.</p></div>
+      <div><h3>Размер</h3><p>В шапке облако 36 px, надпись 22 px на всех страницах и экранах. Отдельно облако не меньше 24 px.</p></div>
+      <div><h3>Нельзя</h3><p>Растягивать, перекрашивать облако, набирать дефис с клавиатуры, ставить логотип на фото.</p></div>
+    </div>
+    <div class="sign-row">
+      <img src="assets/sign-radiation.png" alt="Знак радиации, поросший спорами">
+      <div><h3>Знак для вкладки</h3><p>Знак радиации в лаймовом круге со спорами. Заменяет логотип там, где тот не читается: иконка вкладки, ярлык на телефоне, аватар в соцсетях.</p></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="color">
+    <header>
+      <h2>Цвет</h2>
+      <p>Ink и Paper несут чтение, Lime — живое. Нажмите на цвет, чтобы скопировать код.</p>
+    </header>
+    <div class="colours">
+      <button type="button" data-hex="#121410" style="--c: var(--ink); --t: var(--paper)"><b>Ink</b><span>#121410</span><small>Тёмные экраны, текст, все обводки</small></button>
+      <button type="button" data-hex="#F2FDFA" style="--c: var(--paper); --t: var(--ink)"><b>Paper</b><span>#F2FDFA</span><small>Светлые экраны и длинное чтение</small></button>
+      <button type="button" data-hex="#D6F24A" style="--c: var(--lime); --t: var(--ink)"><b>Lime</b><span>#D6F24A</span><small>Живая плесень: крупный текст на Ink и главная кнопка экрана</small></button>
+      <button type="button" data-hex="#B9C9C0" style="--c: var(--sage); --t: var(--ink)"><b>Sage</b><span>#B9C9C0</span><small>Тихая подложка, сцена для колоний</small></button>
+      <button type="button" data-hex="#B1E7B2" style="--c: var(--mint); --t: var(--ink)"><b>Mint</b><span>#B1E7B2</span><small>Тесты на знания</small></button>
+      <button type="button" data-hex="#95C6FF" style="--c: var(--blue); --t: var(--ink)"><b>Blue</b><span>#95C6FF</span><small>Тесты на характер и все активные кнопки</small></button>
+    </div>
+    <div class="columns three rules">
+      <div>
+        <div class="share" aria-hidden="true"><i style="flex: 40; background: var(--paper)"></i><i style="flex: 28; background: var(--ink)"></i><i style="flex: 12; background: var(--sage)"></i><i style="flex: 10; background: var(--lime)"></i><i style="flex: 5; background: var(--mint)"></i><i style="flex: 5; background: var(--blue)"></i></div>
+        <h3>Пропорции</h3>
+        <p>Примерная доля каждого цвета на странице. Основную работу делают Paper и Ink.</p>
+      </div>
+      <div>
+        <div class="pairs">
+          <span style="background: var(--paper); color: var(--ink)">Ink на Paper</span>
+          <span style="background: var(--ink); color: var(--lime)">Lime на Ink</span>
+          <span style="background: var(--sage); color: var(--ink)">Ink на Sage</span>
+          <span class="bad" style="background: var(--paper); color: var(--lime)">Lime на Paper</span>
+        </div>
+        <h3>Сочетания</h3>
+        <p>Ink — на любом светлом цвете, Paper и Lime — на Ink. Lime на Paper не читается.</p>
+      </div>
+      <div>
+        <div class="active-demo"><span class="pill">Обычная</span><span class="pill is-active">Активная</span></div>
+        <h3>Активное</h3>
+        <p>Кнопка под курсором, нажатая или выбранная, и пункт списка в центре экрана на телефоне — Blue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter" id="type">
+    <header>
+      <h2>Шрифты</h2>
+      <p>Zhirok кричит заголовком, Geist Mono говорит всё остальное.</p>
+    </header>
+    <div class="columns two">
+      <div>
+        <h3>Zhirok</h3>
+        <p class="zhirok-set">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 ? ! , :</p>
+        <ul>
+          <li>Только заголовки и только прописные.</li>
+          <li>В шрифте нет точки, дефиса, тире и кавычек: вторую фразу переносим на новую строку.</li>
+          <li>Интерлиньяж 1.25, меньше — строки слипаются.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Geist Mono</h3>
+        <p class="mono-set">Аа</p>
+        <ul>
+          <li>Текст, подписи, кнопки и навигация.</li>
+          <li>Основной текст 17 px, подписи 13 px, строка до 600 px.</li>
+          <li>Regular для чтения, Medium для акцента. Без курсива.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tester">
+      <label for="tester-input">Проверьте заголовок</label>
+      <input id="tester-input" value="Конец света ближе, чем кажется. Или нет?">
+      <p id="tester-out" aria-live="polite"></p>
+      <small id="tester-note"></small>
+    </div>
+    <dl class="scale">
+      <div><dt>6vw · 8vw · 9vw<br>Названия страниц</dt><dd class="t1">Статьи</dd></div>
+      <div><dt>4vw · 5.5vw · 5.6vw<br>Заголовок статьи</dt><dd class="t2">Авторы</dd></div>
+      <div><dt>3vw · 4.4vw · 5.2vw<br>Разделы, вопрос теста</dt><dd class="t3">Источники</dd></div>
+      <div><dt>1.8vw · 3.2vw · 4.6vw<br>Списки, подзаголовки</dt><dd class="t4">Хлеб на столе</dd></div>
+      <div><dt>1.4vw · 2.6vw · 3.8vw<br>Мелкие заголовки</dt><dd class="t5">Изображения</dd></div>
+      <div><dt>17 px<br>Основной текст</dt><dd class="t-body">Плесени никто не нужен.</dd></div>
+      <div><dt>13 px<br>Подпись</dt><dd class="t-caption">Кадр: Rocketcat Games</dd></div>
+    </dl>
+  </section>
+
+  <section class="chapter chapter-sage" id="mold">
+    <header>
+      <h2>Плесень</h2>
+      <p>Три приёма, которые превращают любую поверхность в нашу. Наведите на контур, чтобы оживить его.</p>
+    </header>
+    <div class="columns three">
+      <figure><div class="swap"><img src="assets/colony-trace.png" alt="Колония контуром"><img class="alive" src="assets/colony-live.png" alt=""></div><figcaption><h3>Обводка</h3>4 px цвета Ink у каждой фигуры и рамки. Не тоньше и не другого цвета.</figcaption></figure>
+      <figure><div class="swap"><img src="assets/colony-live.png" alt="Лаймовая колония со спорами"></div><figcaption><h3>Споры</h3>Точки Ink внутри фигуры: густо у центра, редко у края.</figcaption></figure>
+      <figure><div class="swap"><img class="crop" src="assets/articles/death-road-street.jpg" alt="Кадр, вырезанный по форме колонии"></div><figcaption><h3>Кроп</h3>Фото по форме колонии. Не больше одного на странице.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="images">
+    <header>
+      <h2>Фото</h2>
+      <p>Фото не ставим простым прямоугольником: плесень его надкусывает или вырезает по своей форме.</p>
+    </header>
+    <div class="columns three">
+      <figure><div class="cover-art cover-1"><img src="assets/articles/zomboid-street.jpg" alt="Обложка статьи: кадр из Project Zomboid"></div><figcaption><h3>Обложка</h3>Лайм откусывает верх фото. Три формы, у соседних карточек — разные.</figcaption></figure>
+      <figure><div class="frame"><img src="assets/articles/typing-cover.jpg" alt="Обложка игры в рамке 3:4"></div><figcaption><h3>Внутри статьи</h3>Фото в реальном размере, без увеличения. Обложки игр — в общей рамке 3:4.</figcaption></figure>
+      <figure><div class="mold-mark"><img src="assets/mold.svg" alt="Векторная колония"></div><figcaption><h3>Нет фото</h3>Пока снимка нет, на его месте маленькая векторная колония.</figcaption></figure>
+    </div>
+    <div class="columns three rules">
+      <div><h3>Подпись</h3><p>Под каждым фото — что на нём и источник: «Кадр: Rocketcat Games».</p></div>
+      <div><h3>Источник</h3><p>Каждое изображение повторяем в списке источников в конце статьи, со ссылкой.</p></div>
+      <div><h3>Описание</h3><p>У каждого фото есть alt: что изображено, одной фразой.</p></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="layout">
+    <header>
+      <h2>Сетка</h2>
+      <p>Три отступа на всё: край страницы, расстояние между секциями и между блоками. <button type="button" class="pill" id="grid-toggle" aria-pressed="false">Показать сетку</button></p>
+    </header>
+    <div class="spacing">
+      <div><i style="width: var(--edge)"></i><b>Край</b><span>3vw · 24 px · 16 px</span></div>
+      <div><i style="width: var(--block)"></i><b>Блок</b><span>4vw на всех экранах</span></div>
+      <div><i style="width: var(--section)"></i><b>Секция</b><span>8vw · 12vw · 16vw</span></div>
+    </div>
+    <div class="columns three rules">
+      <div><h3>Ритм</h3><p>Тёмные и светлые экраны сменяют друг друга. Длинный текст всегда на светлом.</p></div>
+      <div><h3>Точки перехода</h3><p>1200, 900 и 600 px. На 600 px навигация уходит в меню.</p></div>
+      <div><h3>Статьи</h3><p>Макет «Монумент»: полосы текста, фото и цитат во всю ширину, источники в конце.</p></div>
+    </div>
+    <div class="grid-overlay" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="chapter" id="components">
+    <header>
+      <h2>Компо<br>ненты</h2>
+      <p>Детали, из которых собраны все страницы. Их можно нажимать.</p>
+    </header>
+    <div class="parts">
+      <div class="part">
+        <div class="demo"><a class="pill" href="#components">Пройти тест</a><a class="pill pill-filled" href="#components">Пройти ещё раз</a></div>
+        <h3>Кнопки</h3><p>Капсула с обводкой 2 px. Под курсором и при нажатии — Blue.</p>
+      </div>
+      <div class="part">
+        <div class="demo" id="chips"><button type="button" class="pill" aria-pressed="true">Все</button><button type="button" class="pill" aria-pressed="false">Биология</button><button type="button" class="pill" aria-pressed="false">Архив</button></div>
+        <h3>Фильтры</h3><p>Выбранный фильтр залит Blue.</p>
+      </div>
+      <div class="part">
+        <div class="demo"><a class="article-row" href="#components"><b>Хлеб на столе</b><span>Биология</span></a></div>
+        <h3>Строка статьи</h3><p>Под курсором заливается Blue, на телефоне — когда строка в центре экрана.</p>
+      </div>
+      <div class="part">
+        <div class="demo labels"><p><i class="mint"></i>Бункер или миф?</p><p><i class="blue"></i>Кто ты после конца света?</p></div>
+        <h3>Метка теста</h3><p>Мятная точка — тест на знания, голубая — на характер.</p>
+      </div>
+      <div class="part wide">
+        <div class="demo infected">
+          <div class="infected-body" aria-hidden="true"><p class="t4">Сигнал съела сырость</p><p>Что станет с серверной, если перестать платить за кондиционер.</p></div>
+          <div class="quarantine"><img src="assets/sign-mold.svg" alt=""><p><b>Карантин.</b> Здесь завелась плесень, материал закрыт до очистки.</p></div>
+        </div>
+        <h3>Карантин</h3><p>Для закрытых и неготовых материалов: размытие, споры и знак плесени. Карточка не нажимается.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter chapter-ink" id="motion">
+    <header>
+      <h2>Движе<br>ние</h2>
+      <p>Всё двигается, как живёт колония: растёт, живёт, оставляет след.</p>
+    </header>
+    <div class="columns three">
+      <figure><div class="stage"><img class="m-grow" src="assets/colony-live.png" alt=""></div><figcaption><h3>Растёт</h3>Из одной точки: сначала быстро, потом медленно.</figcaption></figure>
+      <figure><div class="stage"><img class="m-live" src="assets/colony-live.png" alt=""></div><figcaption><h3>Живёт</h3>Залита цветом и отвечает на курсор. Живёт около 5 с.</figcaption></figure>
+      <figure><div class="stage"><img class="m-trace" src="assets/colony-trace.png" alt=""></div><figcaption><h3>След</h3>Заливка гаснет за 2.5 с, затем контур — за 2 с.</figcaption></figure>
+    </div>
+    <div class="columns three rules">
+      <div><h3>На сайте</h3><p>Колония ест заголовок на главной, колонии тестов пружинят на нитях, в чашке Петри их можно бросить.</p></div>
+      <div><h3>Логотип</h3><p>При наведении облако сжимается и оседает, как желе, за 0.7 с.</p></div>
+      <div><h3>Без движения</h3><p>Если в системе включено «Уменьшить движение», показываем сразу конечное состояние.</p></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="voice">
+    <header>
+      <h2>Тон</h2>
+      <p>Говорим с читателем на «ты», коротко и по делу. Шутим, но не пугаем и не пафосничаем.</p>
+    </header>
+    <div class="voice">
+      <div class="no"><b>Не так</b><p>Неторопливые садовники брошенных городов.</p></div>
+      <div class="yes"><b>Так</b><p>Лишайник и мох в брошенных городах: кто приходит первым.</p></div>
+      <div class="no"><b>Не так</b><p>Каждая страница здесь — поверхность.</p></div>
+      <div class="yes"><b>Так</b><p>Наш символ — плесень.</p></div>
+    </div>
+    <div class="columns three rules">
+      <div><h3>Конкретно</h3><p>Вместо образа — факт или действие. Каждое утверждение статьи подкреплено источником.</p></div>
+      <div><h3>Многоточие</h3><p>Только в фирменных фразах: на главной, в подвале, в названии теста.</p></div>
+      <div><h3>Кнопки</h3><p>Глагол и то, что произойдёт: «Пройти тест», «Читать статью», а не «Далее».</p></div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <img src="assets/logo.png" alt="">
+    <p>Что вырастет<br>после нас</p>
+    <a class="pill" href="index.html">Вернуться на сайт</a>
+  </footer>
 </main>
+</div>
 
-<footer class="footer">
-  <div class="footer-end">
-    <h2>Вы дошли до конца</h2>
-    <a class="pill" href="#">Наверх</a>
-  </div>
-  <div class="footer-links">
-    <div>
-      <p>...после конца останемся не мы, а то, что вырастет на оставленном нами.</p>
-      <small>© 2026 Post-End. Университетский медиапроект о конце света.</small>
-    </div>
-    <nav aria-label="Разделы">
-      <a href="articles.html">Статьи</a>
-      <a href="tests.html">Тесты</a>
-      <a href="about.html">О нас</a>
-    </nav>
-    <nav aria-label="Проект">
-      <a href="test.html">Пройти тест</a>
-      <a href="styleguide.html">Стайлгайд</a>
-    </nav>
-  </div>
-  <div class="footer-logo" aria-hidden="true">
-    <span>POST</span>
-    <span><i></i>END</span>
-    <img src="assets/colony-live.png" alt="">
-  </div>
-</footer>
-
-<script src="js/menu.js"></script>
 <script src="js/styleguide.js"></script>
 </body>
 </html>

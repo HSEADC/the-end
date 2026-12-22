@@ -89,8 +89,9 @@
   transition: color 0.2s;
 }
 
-.test-row:hover h3 {
-  color: var(--lime);
+.test-row:hover h3,
+.test-row.in-view h3 {
+  color: var(--blue);
 }
 
 .test-row p {

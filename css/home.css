@@ -34,10 +34,6 @@
   pointer-events: auto;
 }
 
-.hero-text .pill:hover {
-  color: var(--ink);
-}
-
 .latest {
   padding: var(--section) var(--edge);
   background: var(--paper);
@@ -74,16 +70,18 @@
 }
 
 .post h3 {
+  width: fit-content;
   font-size: var(--title-4);
-  transition: color 0.2s;
+  transition: background 0.2s;
 }
 
 .post p {
   font-size: var(--text-s);
 }
 
-a.post:hover h3 {
-  color: var(--muted);
+a.post:hover h3,
+a.post.in-view h3 {
+  background: var(--blue);
 }
 
 .tests-promo {
@@ -141,7 +139,7 @@ a.post:hover h3 {
 }
 
 .blob:hover span {
-  color: var(--lime);
+  color: var(--blue);
 }
 
 @keyframes wobble {
