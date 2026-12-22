@@ -1,7 +1,9 @@
 const palette = getComputedStyle(document.documentElement);
 const LIME = palette.getPropertyValue('--lime').trim();
 const SAGE = palette.getPropertyValue('--sage').trim();
-const WORDS = ['ЧТО', 'ВЫРАСТЕТ', 'ПОСЛЕ', 'НАС'];
+// one line of the headline per entry; phones get shorter lines
+const LINES = ['КОНЕЦ СВЕТА', 'БЛИЖЕ, ЧЕМ', 'КАЖЕТСЯ', 'ИЛИ НЕТ?'];
+const PHONE_LINES = ['КОНЕЦ', 'СВЕТА', 'БЛИЖЕ,', 'ЧЕМ', 'КАЖЕТСЯ', 'ИЛИ', 'НЕТ?'];
 
 const SPEED = 230;
 const FILL_TIME = 0.8;
@@ -94,28 +96,29 @@ function drawHeadline(ctx, w, h) {
   const bottom = h - heroText.offsetTop + h * 0.03;
   const side = Math.min(30, w * 0.04);
 
+  const lines = w <= 600 ? PHONE_LINES : LINES;
   ctx.font = '100px Zhirok';
-  const longest = Math.max(...WORDS.map((word) => ctx.measureText(word).width));
-  const sample = ctx.measureText(WORDS[1]);
+  const longest = Math.max(...lines.map((line) => ctx.measureText(line).width));
+  const sample = ctx.measureText('Н');
   const capHeight = (sample.actualBoundingBoxAscent + sample.actualBoundingBoxDescent) / 100;
-  const lineGap = 0.1;
+  const lineGap = 0.4; // the same air as --leading: Ц and Д hang below the line
 
   const size = Math.min(
-    (h - top - bottom) / (capHeight * (4 + 3 * lineGap)),
+    (h - top - bottom) / (capHeight * (lines.length + (lines.length - 1) * lineGap)),
     (100 * (w - side * 2)) / longest,
   );
 
   ctx.font = `${size}px Zhirok`;
   ctx.fillStyle = LIME;
-  const ascent = ctx.measureText(WORDS[0]).actualBoundingBoxAscent;
+  const ascent = ctx.measureText('Н').actualBoundingBoxAscent;
   const step = size * capHeight * (1 + lineGap);
 
-  WORDS.forEach((word, i) => {
-    const width = ctx.measureText(word).width;
+  lines.forEach((line, i) => {
+    const width = ctx.measureText(line).width;
     let x = side;
     if (i === 1) x = Math.min(side + size * 0.6, w - width - side);
-    if (i === 3) x = w - width - side;
-    ctx.fillText(word, x, top + ascent + i * step);
+    if (i === lines.length - 1) x = w - width - side;
+    ctx.fillText(line, x, top + ascent + i * step);
   });
 }
 

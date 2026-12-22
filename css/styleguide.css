@@ -9,7 +9,7 @@
   font-size: 11vw;
 }
 
-/* the second half is hollow, like the doubt on Home */
+/* the second half is hollow, like a colony that has left only its trace */
 .sg-cover h1 span {
   color: transparent;
   -webkit-text-stroke: var(--line) var(--ink);

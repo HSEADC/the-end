@@ -38,24 +38,6 @@
   color: var(--ink);
 }
 
-.statement {
-  padding: var(--section) var(--edge);
-  background: var(--sage);
-  color: var(--ink);
-}
-
-.statement h2 {
-  font-size: var(--title-1);
-}
-
-/* the doubt is hollow */
-.statement span {
-  display: block;
-  color: transparent;
-  text-align: right;
-  -webkit-text-stroke: var(--line) var(--ink);
-}
-
 .latest {
   padding: var(--section) var(--edge);
   background: var(--paper);
@@ -175,11 +157,6 @@ a.post:hover h3 {
 }
 
 @media (max-width: 900px) {
-  /* КАЖЕТСЯ is the longest word and has to fit the screen */
-  .statement h2 {
-    font-size: 7.4vw;
-  }
-
   .hero {
     height: 85vw;
   }
