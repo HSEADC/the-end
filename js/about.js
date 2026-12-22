@@ -77,7 +77,8 @@ function keepFloating(body) {
 
 function hitWall(body) {
   const dist = Math.hypot(body.x, body.y);
-  const limit = radius - body.r;
+  // a small gap keeps colonies off the rim
+  const limit = radius * 0.96 - body.r;
   if (dist <= limit) return;
 
   const nx = body.x / dist;

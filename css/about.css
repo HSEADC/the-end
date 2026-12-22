@@ -153,10 +153,6 @@
   gap: var(--block);
 }
 
-.author-card {
-  margin: 0;
-}
-
 .author-card img {
   display: block;
   width: 100%;
@@ -211,17 +207,16 @@
   }
 
   .alive-grid,
-
   .dish {
     width: 88vw;
   }
 
   .colony {
-    width: 26vw;
+    width: 28vw;
   }
 
   .colony span {
-    font-size: 2.4vw;
-    -webkit-text-stroke: 1vw var(--paper);
+    font-size: 2vw;
+    -webkit-text-stroke: 0.9vw var(--paper);
   }
 }
