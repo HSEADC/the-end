@@ -235,6 +235,11 @@
   color: var(--paper);
 }
 
+/* on the narrowest phones the cloud sits above the wordmark */
+.tile .logo {
+  flex-wrap: wrap;
+}
+
 .tile-ink .logo {
   color: var(--lime);
 }
@@ -284,12 +289,14 @@
   display: flex;
   flex-direction: column;
   justify-content: end;
+  min-width: 0;
   aspect-ratio: 3 / 4;
   padding: var(--gap-m);
   border: var(--line) solid var(--ink);
   background: var(--c);
   color: var(--t);
-  font: var(--title-5) / var(--leading) var(--display);
+  /* six narrow swatches in a row: the longest name, Paper, has to fit */
+  font: 1vw / var(--leading) var(--display);
   text-transform: uppercase;
   transition: translate 0.2s;
 }
@@ -567,6 +574,7 @@
 
 .article-row {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: var(--gap-l);
   width: 100%;
@@ -719,6 +727,10 @@
 
   .colours {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .colours b {
+    font-size: var(--title-5);
   }
 
 }

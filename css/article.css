@@ -31,10 +31,6 @@
   margin: 0;
 }
 
-figure {
-  margin: 0;
-}
-
 figure img {
   height: auto;
 }
@@ -205,8 +201,10 @@ sup a:hover {
     width: 50vw;
   }
 
+  /* the longest word in a finding has to fit a narrow screen */
   .finding p {
     max-width: none;
+    font-size: var(--title-3);
   }
 
   .sources {
@@ -224,6 +222,10 @@ sup a:hover {
 }
 
 @media (max-width: 600px) {
+
+  .sources {
+    padding: var(--gap-m);
+  }
 
   .dek {
     font-size: var(--text-m);
