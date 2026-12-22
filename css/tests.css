@@ -14,11 +14,6 @@
   font-size: var(--title-1);
 }
 
-.intro p {
-  max-width: 22vw;
-  margin-bottom: 1vw;
-}
-
 .stage {
   position: relative;
   height: 50vw;
@@ -89,13 +84,31 @@
   transition: color 0.2s;
 }
 
-.test-row:hover h3,
-.test-row.in-view h3 {
+a.test-row:hover h3,
+a.test-row.in-view h3 {
   color: var(--blue);
 }
 
 .test-row p {
   font-size: var(--text-s);
+}
+
+/* tests that aren't ready: grey and not clickable */
+.test-row.soon {
+  opacity: 0.45;
+}
+
+.test-row.soon .dot {
+  background: var(--grey);
+}
+
+.soon-tag {
+  display: inline-block;
+  margin-top: var(--gap-s);
+  padding: 0.3vw 1vw;
+  border: var(--line) solid currentColor;
+  border-radius: 100vw;
+  font-size: var(--text-xs);
 }
 
 .dot {
@@ -117,10 +130,6 @@
   .intro {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .intro p {
-    max-width: none;
   }
 
   .stage {

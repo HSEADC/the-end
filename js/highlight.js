@@ -1,5 +1,5 @@
 const touchScreen = matchMedia('(hover: none)');
-const listItems = document.querySelectorAll('a.row, a.post, .test-row');
+const listItems = document.querySelectorAll('a.row, a.post, a.test-row');
 
 function checkElements() {
   return listItems.length > 0;
