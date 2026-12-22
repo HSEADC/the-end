@@ -21,9 +21,10 @@
   line-height: 1.65;
 }
 
-.story .sticker {
+.story .mold {
   justify-self: end;
-  width: 24vw;
+  width: 32vw;
+  height: auto;
 }
 
 /* labels are wider than the colonies, at the rim they would widen the page */
@@ -170,7 +171,7 @@
     grid-template-columns: 1fr;
   }
 
-  .story .sticker {
+  .story .mold {
     justify-self: start;
     width: 40vw;
   }
@@ -203,7 +204,7 @@
 }
 
 @media (max-width: 600px) {
-  .story .sticker {
+  .story .mold {
     width: 60vw;
   }
 

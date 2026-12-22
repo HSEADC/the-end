@@ -419,7 +419,7 @@ async function buildGraphics(holder) {
     ['colonyBlue', 'Колония/голубая', 200, 'Тест о тебе.'],
     ['colonyMint', 'Колония/мятная', 200, 'Тест на знания.'],
     ['colonyGrey', 'Колония/заглушка фото', 200, 'Место для фото, вырезанного по форме колонии.'],
-    ['sticker_gas_mask', 'Стикер/противогаз', 180, 'Стикер на странице «О нас», рядом с текстом о медиа.'],
+    ['sticker_gas_mask', 'Стикер/противогаз', 180, 'Стикер медиа.'],
     ['sticker_skull', 'Стикер/череп', 130, 'Принцип «Не пугаем».'],
     ['sticker_microbe', 'Стикер/бактерия', 130, 'Принцип «Проверяем».'],
     ['sticker_alien', 'Стикер/пришелец', 130, 'Принцип «Вымысел всерьёз».'],
@@ -1445,10 +1445,10 @@ async function aboutScreen(page, size, x, y) {
     story.appendChild(text);
     text.appendChild(await T('Пост-энд — медиа о конце света: каким его показывают в кино и играх, чего мы боимся и что останется после нас.', 'Текст/S', 'ink', { w: tw }));
     text.appendChild(await T('Наш символ — плесень. Ей не нужны люди: она растёт на хлебе, бумаге и проводах и живёт на том, что осталось.', 'Текст/S', 'ink', { w: tw }));
-    const mask = inst('Стикер/противогаз');
-    mask.name = 'Стикер';
-    mask.rescale(size.phone ? 1.2 : 1.9);
-    story.appendChild(mask);
+    const mold = inst('Колония/живая');
+    mold.name = 'Плесень';
+    mold.rescale(size.phone ? 1.2 : 2.3);
+    story.appendChild(mold);
 
     const grows = AL('VERTICAL', { name: 'Что здесь растёт', fill: 'paper', pad: [0, size.edge, size.section, size.edge], gap: 'gap-l' });
     add(content, grows, { fill: true });
